@@ -12,7 +12,7 @@ const TAB=[['matran','Ma trận'],['catphi','Cắt chi phí'],['duong','100 tri�
 const src=(k,t)=>`<a href="${S[k][1]}" target="_blank" rel="noopener noreferrer">${t||E(S[k][0])}</a>`;
 
 /* ---------- Ma trận ---------- */
-const LAB={phongban:['Dạy AI cho phòng ban',1],thuengoai:['Đào tạo thuê ngoài',1],elearning:['Bài giảng e-learning',1],tudong:['Giải pháp cắt chi phí',1],lop:['Lớp trực tuyến',1],andanh:['Video AI ẩn danh',1],giaotrinh:['Cấp phép giáo trình',0,-12],khoa:['Khóa quay sẵn',0,-12],youtube:['YouTube',0,-12],congdong:['Cộng đồng',0,-12],anh:['Ảnh kho',0,-12]};
+const LAB={phongban:['Dạy AI cho phòng ban',1],thuengoai:['Đào tạo thuê ngoài',1],elearning:['Bài giảng e-learning',1],tudong:['Giải pháp cắt chi phí',1],andanh:['Video AI ẩn danh',1],giaotrinh:['Cấp phép giáo trình',0,-12],khoa:['Khóa quay sẵn',0,-12],youtube:['YouTube',0,-12],congdong:['Cộng đồng',0,-12],anh:['Ảnh kho',0,-12]};
 function scatter(){
   const el=$('#sc');if(!el)return;const w=el.clientWidth||600,n=w<520,h=n?330:400,L=34,R=14,T=16,B=44,X=v=>L+v/80*(w-L-R),Y=v=>T+(1-v/30)*(h-T-B);
   const skip=n?['lop','andanh','congdong','anh']:[];
@@ -72,7 +72,7 @@ function vCatphi(){return `<section class="band sky"><div class="wr"><h1>Khách 
  <div class="pn cal"><div>${CR.map(r=>`<label>${r[1]} <b id="o-${r[0]}">${r[5](D.c[r[0]])}</b><input type="range" id="c-${r[0]}" data-c="${r[0]}" min="${r[2]}" max="${r[3]}" step="${r[4]}" value="${D.c[r[0]]}"></label>`).join('')}</div><div id="kq" aria-live="polite">${kq()}</div></div>
  <p class="sm2">Lương nhóm nhập liệu trung bình 9,5 triệu (${src('luong','JobsGO')}), chưa gồm bảo hiểm công ty đóng. Mức giá 3 tháng tiết kiệm và phí 25% là gợi ý ban đầu, chưa có khảo sát ở Việt Nam.</p></div></section>
  <section class="band"><div class="wr"><h2>Người khác đã làm còn mấy đồng</h2><div class="cas">${CA.map(c=>`<div><div><b>${c[0]}</b><p>${c[1]}. ${src(c[3],'Nguồn')}</p></div><div class="cb"><i style="width:${c[2]*10}%"></i></div><b class="cn">${nf(c[2],1)} đồng</b></div>`).join('')}</div>
- <p>Còn 2–3 đồng là có thật ở việc nhập liệu và trả lời lặp lại. Với kế toán, thường chỉ bớt được một phần. Ba trong bốn ca do chính bên bán kể, chưa ai kiểm chứng, nên hãy tự đo trước khi hứa với khách.</p>
+ <p>Mức còn 2–3 đồng chỉ thấy ở việc nhập liệu và trả lời lặp lại. Hai ca kế toán chỉ bớt được một phần. Ba trong bốn ca do chính bên bán kể, chưa ai kiểm chứng, nên hãy tự đo trước khi hứa với khách.</p>
  <h2>Nên chào việc nào</h2><div class="tl">${VIEC.map(v=>`<div><div><b>${v[0]}</b><p>${v[2]}</p></div><div class="sm">Dấu hiệu: ${v[1]}</div><b class="wn">${v[3]}</b></div>`).join('')}</div><p class="sm">Giá phần mềm có sẵn: ${src('mimo')}, ${src('softviet')}.</p>
  <h2>Ba điều giữ cho đúng số</h2><ol class="ch3"><li><b>Tìm nơi có từ hai người làm cùng một việc</b><p>Ít hơn thì tiền bớt được không đủ trả công bạn.</p></li><li><b>Đo một tuần trước khi hứa</b><p>Bao nhiêu đơn, mấy phút mỗi đơn, sai bao nhiêu. Có số đó thì khách tự thấy.</p></li><li><b>Hỏi khách sẽ làm gì với giờ dư</b><p>Tiền chỉ bớt thật khi họ khỏi tuyển thêm, hoặc chuyển người sang việc khác.</p></li></ol>
  <p>Khảo sát 1.509 tổ chức ở Việt Nam: 55,9% chưa định dùng AI, và 62,4% người trả lời về rào cản công nghệ nói vướng tiền đầu tư (${src('vinf','Công Thương')}). Vì vậy câu mở lời nên là số tiền bớt được, không phải chữ AI.</p>

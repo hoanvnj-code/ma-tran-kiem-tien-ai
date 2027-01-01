@@ -153,7 +153,7 @@ const M=[
 ];
 /* Ghép nguồn thu: số đơn vị mỗi tháng */
 const MIX=[
-{id:'nhanh',t:'Bán giải pháp',d:'Làm cho doanh nghiệp, rồi giữ phí tháng. Nhanh có tiền nhất.',u:{tudong:2,phithang:10}},
+{id:'nhanh',t:'Bán giải pháp',d:'Làm cho doanh nghiệp, rồi giữ phí tháng. Có tiền sớm nhất trong ba đường.',u:{tudong:2,phithang:10}},
 {id:'nua',t:'Gần một nửa tự chạy',d:'Bớt dự án mới, giữ nhiều khách phí tháng, bán kèm sản phẩm số.',u:{tudong:1,phithang:15,giaotrinh:7,khoa:10,mau:30}},
 {id:'tudong',t:'Gần như tự chạy',d:'Sống bằng phí tháng và sản phẩm số. Rất ít người bán được chừng này.',u:{phithang:20,giaotrinh:10,webapp:100,mau:34}}
 ];
