@@ -65,7 +65,36 @@ upde:['Upwex, việc nhập liệu trên Upwork','https://upwex.io/blog/upwork-d
 flc:['Freelancer.com, việc dữ liệu đang mở','https://www.vn.freelancer.com/jobs/data-visualization/','đọc 02/01/2027'],
 vlgoi:['vLance, gói Google Sheets','https://www.vlance.vn/goi-dich-vu/lap-trinh-google-apps-script-google-sheets','đọc 02/01/2027'],
 vlfee:['vLance, phí đảm bảo giao dịch','https://www.vlance.vn/page/quy-trinh-thuc-hien-chuc-nang-dam-bao-giao-dich-tren-vlance','đọc 02/01/2027'],
-zalo:['Jason, giá Zalo OA và chatbot','https://jason.vn/kien-thuc/chatbot-zalo-ai','19/11/2026']
+zalo:['Jason, giá Zalo OA và chatbot','https://jason.vn/kien-thuc/chatbot-zalo-ai','19/11/2026'],
+aitr:['AITrainers.jobs, việc dạy AI tiếng Việt','https://aitrainers.jobs/ai-training-jobs/language/vietnamese','31/12/2026, 54 tin'],
+idjob:['DailyRemote, việc thiết kế khóa học từ xa','https://dailyremote.com/remote-instructional-designer-jobs','đọc 02/01/2027, xem được 30 trong 64 tin'],
+vnjob:['DailyRemote, việc từ xa nhận người ở Việt Nam','https://dailyremote.com/remote-jobs-in-vietnam','01/01/2027'],
+vavn:['VirtualAssistantVA, giá trợ lý thương mại điện tử Việt Nam','https://virtualassistantva.com/ecommerce-support-virtual-assistant-vietnam-rates','đọc 02/01/2027, nơi bán dịch vụ'],
+varate:['FreelanceDesk, giá trợ lý từ xa theo vùng','https://freelancedesk.online/blog/virtual-assistant-rate-report-2026','04/05/2026'],
+ilo:['Tia Sáng, vì sao phụ nữ không đi làm','https://tiasang.com.vn/thi-truong-lao-dong-viet-nam-ty-le-nu-cao-hon-trung-binh-toan-cau-va-khu-vuc-4970418.html','27/08/2022, số liệu 2018'],
+nso3:['Cục Thống kê, lao động việc làm quý III/2026','https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/thong-cao-bao-chi-ve-tinh-hinh-lao-dong-viec-lam-quy-iii-va-9-thang-nam-2026/','10/2026'],
+nsonu:['Cục Thống kê, thu nhập lao động nữ 2025','https://www.nso.gov.vn/tin-tuc-khac/2026/12/thuc-day-binh-dang-gioi-va-nang-cao-nang-luc-quyen-nang-kinh-te-cho-phu-nu/','12/2026'],
+nganh:['CafeBiz, nhân sự 29 ngân hàng','https://cafebiz.vn/hon-3700-nhan-vien-ngan-hang-mat-viec-vi-ai-176261225180223856.chn','25/12/2026'],
+page:['Việc Làm Tốt, lương trực page','https://www.vieclamtot.com/tags/nhan-vien-truc-page','01/01/2027'],
+page2:['TopCV, việc trực page','https://www.topcv.vn/tim-viec-lam-nhan-vien-truc-page-tai-nha','13/12/2026'],
+aicx:['AskSpot, AI trả lời khách thay người','https://askspot.io/blog/outsource-customer-support/','17/12/2026, nơi bán AI'],
+ddd:['Digital Divide Data, báo cáo 2025','https://www.digitaldividedata.com/wp-content/uploads/2026/01/DDD-IR-2025.pdf','01/2026'],
+upsub:['Upwork, quy định giao lại việc','https://support.upwork.com/hc/en-us/articles/9127142196243-How-to-represent-yourself-authentically','đọc 02/01/2027'],
+upag:['GigRadar, tài khoản nhóm trên Upwork','https://gigradar.io/blog/upwork-agency-account','đọc 02/01/2027, nơi bán công cụ'],
+nmap:['Vibeworker, 100 nhóm việc trên Upwork','https://tryvibeworker.com/blog/upwork-niche-map-2026','10/2026, 26.544 tin'],
+wb:['Ngân hàng Thế giới, thử nghiệm với 2.000 người','https://documents1.worldbank.org/curated/en/099726005282610376/pdf/IDU-9271c5ab-9746-4264-9475-87d7541347d1.pdf','05/2026'],
+equal:['EqualReach, báo cáo 2024','https://cdn.prod.website-files.com/671406c0488d93817310fb60/69af9ad200fb5a013a32c7b5_EqualReach%202024%20Impact%20Report.pdf','số liệu 2024'],
+equal2:['Alliance, phỏng vấn người lập EqualReach','https://www.alliancemagazine.org/interview/giselle-gonzales-equalreach/','đọc 02/01/2027'],
+naamal:['Jobtech Alliance, mô hình Na\'amal','https://jobtechalliance.com/wp-content/uploads/2025/04/Digital-Employment-Pipelines-for-Refugees-2025.pdf','04/2025'],
+solve:['SabApplier, giải MIT Solve 2027','https://sabapplier.com/fundingAlerts/mit-solve-2027-global-economic-prosperity-challenge','đọc 02/01/2027'],
+solve2:['Yahoo Finance, giải MIT Solve 2026','https://finance.yahoo.com/technology/articles/mit-solve-awards-1-million-213000477.html','22/09/2026'],
+avpn:['VIR, AI Opportunity Fund giai đoạn ba','https://vir.com.vn/avpn-expands-artificial-intelligence-training-across-asia-pacific-region-164902.html','11/2026'],
+aiedu:['AI Education, chương trình ở Việt Nam','https://ai.nanglucso.vn/','đọc 02/01/2027'],
+acumen:['Youth Works Hub, Acumen Đông Nam Á 2027','https://youthworkshub.org/34676','đọc 02/01/2027'],
+finta:['Finta, nhà đầu tư tác động ở châu Á','https://finta.ai/blog/impact-investors-asia','03/12/2026'],
+touch:['Nora, hồ sơ Touchstone Partners','https://www.noranow.in/blog/investor-profile-touchstone-partners','đọc 02/01/2027'],
+dnxh:['Luật Hoàng Sa, doanh nghiệp xã hội nhận tài trợ','https://luathoangsa.vn/doanh-nghiep-xa-hoi-duoc-tiep-nhan-tai-tro-nuoc-ngoai-nd88200.html','không ghi ngày'],
+gtvl:['Luật Dân Việt, mở dịch vụ giới thiệu việc làm','https://luatdanviet.com.vn/dieu-kien-thanh-lap-cong-ty-gioi-thieu-viec-lam/','đọc 02/01/2027']
 };
 /* von: vốn đầu; dau: số tháng tới đồng đầu tiên; thu: thu mỗi tháng quanh tháng 12 khi làm 10 giờ/tuần;
    td: nghỉ hẳn một tháng thì còn khoảng mấy % tiền; don: [đơn vị, giá, giờ cho mỗi đơn vị, số đơn vị ghi thêm] */
@@ -106,10 +135,18 @@ const M=[
  vi:'Nửa khách tới 1 khách, giá 12 triệu/tháng. Gói 25 bài và 8 video đang niêm yết 12–15 triệu/tháng (Phúc An Digital).',
  duoc:'Tiền đều theo tháng.',hong:'Khoảng 9 khách mới tới 100 triệu, một người làm không nổi.',len:'Thuê cộng tác viên, mình giữ khách.',
  thu30:[30,25,1,'Chào gói thử 2 tuần cho 10 nơi quen.','1 khách ký tháng đầu.','10 nơi không ai thử.'],ng:['phuc']},
+{id:'thietke',t:'Thiết kế khóa học cho công ty nước ngoài',g:'sm',bc:'c',mo:'Nhận hợp đồng theo giờ từ nơi tuyển từ xa. Bạn phỏng vấn và chốt nội dung, AI soạn kịch bản, câu hỏi, bản dịch.',von:[0,3],dau:[2,6],thu:[0,15],td:0,can:['day'],don:['giờ tính tiền',0.5,1.3],
+ vi:'0 tới 30 giờ tính tiền mỗi tháng, giả định 20 USD/giờ. Một tin làm tự do cho người ở Mỹ trả 80–90 USD/giờ. Hai tin nhận người khắp nơi lại không ghi giá, nên mức 20 USD là đoán thấp.',
+ duoc:'Dùng đúng nghề đào tạo, và AI làm nhanh phần tốn giờ nhất.',hong:'Trong 30 tin xem được chỉ 2 tin nhận người khắp nơi, không tin nào ghi riêng Việt Nam. Cần tiếng Anh để họp và bài mẫu tiếng Anh.',len:'Khách quen giao cả bộ khóa học, rồi chia việc cho nhóm của mình.',
+ thu30:[30,25,0.5,'Làm 2 bài mẫu tiếng Anh, mỗi bài 5 phút. Gửi 15 hồ sơ cho tin ghi nhận người khắp nơi.','1 nơi mời làm bài thử có trả tiền, hoặc 2 nơi hẹn phỏng vấn.','Gửi đủ 15 hồ sơ mà không nơi nào trả lời.'],ng:['idjob','vnjob']},
+{id:'cau',t:'Cầu nối việc nước ngoài cho nhóm người Việt',g:'sm',bc:'c',mo:'Bạn nhận việc và thu tiền từ khách nước ngoài, chia việc cho người Việt làm cùng AI, kiểm lại rồi giao cho khách.',von:[1,8],dau:[2,5],thu:[0,14],td:20,can:['day','khach'],don:['việc 500 USD',4.6,7.7],
+ vi:'0 tới 3 việc 500 USD mỗi tháng. Mỗi việc trả nhóm 50%, sàn giữ 10%, thư chào tốn trung bình 24 USD khi nửa số việc đến từ khách quen. Bạn còn 176 USD, khoảng 4,6 triệu.',
+ duoc:'Người làm không cần giỏi tiếng Anh hay tự tìm khách. Nghiên cứu của Ngân hàng Thế giới khuyên dùng mô hình trung gian thay vì chỉ đào tạo.',hong:'Việc nhỏ cho khách mới là lỗ. Bạn chịu trách nhiệm khi nhóm làm sai, và phải xin khách đồng ý trước khi giao lại việc. Chưa thụ động cho tới khi có người quản lý thay.',len:'Giữ khách quen, đào tạo một trưởng nhóm, rồi dùng số liệu thật để xin tài trợ.',
+ thu30:[30,25,1.3,'Gửi 20 thư chào cho một loại việc từ 300 USD, nói rõ có nhóm cùng làm. Có việc thì chia cho 3 người, trả họ một nửa giá việc.','Trúng 1 việc, giao đúng hạn, khách nhận và người làm được trả tiền.','Gửi đủ 20 thư mà không ai nhắn lại: đổi loại việc, hoặc dừng.'],ng:['upsub','upag','upwa','n8n','giga','conn','wb','equal']},
 {id:'dulieu',t:'Chấm và viết dữ liệu cho AI',g:'sm',bc:'c',mo:'Nhận việc trên các nền tảng dạy AI tiếng Việt, trả theo giờ.',von:[0,1],dau:[0.5,2],thu:[2,8],td:0,can:[],don:['giờ làm',0.2,1],
- vi:'43 giờ mỗi tháng, khoảng 8 USD/giờ, không phải lúc nào cũng có việc. Nguồn ghi 10–20 USD/giờ nhưng không nói mức cho người ở Việt Nam.',
+ vi:'43 giờ mỗi tháng, khoảng 8 USD/giờ, không phải lúc nào cũng có việc. Tin ghi rõ nhận người ở Việt Nam trả từ 4 tới 20 USD/giờ, còn mức giữa của mọi tin là 25 USD.',
  duoc:'Không cần vốn, không cần khách.',hong:'Cần 500 giờ mỗi tháng mới đủ 100 triệu, tức là không thể.',len:'Không có đường lên.',
- thu30:[30,15,0,'Đăng ký 2 nền tảng, làm bài kiểm tra.','Từ 150.000đ mỗi giờ, việc đều 2 tuần.','Không được nhận, hoặc dưới 100.000đ mỗi giờ.'],ng:['label']},
+ thu30:[30,15,0,'Đăng ký 2 nền tảng, làm bài kiểm tra.','Từ 150.000đ mỗi giờ, việc đều 2 tuần.','Không được nhận, hoặc dưới 100.000đ mỗi giờ.'],ng:['aitr','label']},
 {id:'youtube',t:'YouTube, tiền quảng cáo',g:'nd',bc:'b',mo:'Kênh có người thật hướng dẫn, thu tiền quảng cáo từ lượt xem.',von:[3,15],dau:[9,18],thu:[0,4],td:40,can:['hinh'],don:['triệu lượt xem',15.6,12],
  vi:'0 tới 250.000 lượt xem mỗi tháng, khoảng 0,6 USD cho 1.000 lượt (giáo dục, TubeMind). Nhiều kênh chưa bật được kiếm tiền trong năm đầu.',
  duoc:'Video cũ vẫn có người xem. Kênh kéo khách cho mọi cách khác.',hong:'Từ 01/02/2027 kênh mới cần 8.000 giờ xem, gấp đôi trước đây. Muốn 100 triệu cần hơn 6 triệu lượt xem mỗi tháng.',len:'Dùng kênh để bán lớp, giáo trình, không sống bằng quảng cáo.',
@@ -171,7 +208,8 @@ const M=[
 const MIX=[
 {id:'nhanh',t:'Bán giải pháp',d:'Làm cho doanh nghiệp, rồi giữ phí tháng. Có tiền sớm nhất trong ba đường.',u:{tudong:2,phithang:10}},
 {id:'nua',t:'Gần một nửa tự chạy',d:'Bớt dự án mới, giữ nhiều khách phí tháng, bán kèm sản phẩm số.',u:{tudong:1,phithang:15,giaotrinh:7,khoa:10,mau:30}},
-{id:'tudong',t:'Gần như tự chạy',d:'Sống bằng phí tháng và sản phẩm số. Rất ít người bán được chừng này.',u:{phithang:20,giaotrinh:10,webapp:100,mau:34}}
+{id:'tudong',t:'Gần như tự chạy',d:'Sống bằng phí tháng và sản phẩm số. Rất ít người bán được chừng này.',u:{phithang:20,giaotrinh:10,webapp:100,mau:34}},
+{id:'caunoi',t:'Cầu nối việc',d:'Mang việc nước ngoài về cho nhóm người Việt. Giờ vượt sức một người, nên cần một trưởng nhóm.',u:{cau:22}}
 ];
 /* Các ca đã kể số: trước đây tốn 10 đồng thì còn mấy đồng */
 const JOB=[
@@ -181,6 +219,51 @@ const JOB=[
 ['Google Sheets ở Việt Nam','Một gói 5 triệu đang rao mà chưa có đánh giá nào. Cả vLance chỉ có 36 tin đang mở lúc xem. Phí sàn 15%.',['vlgoi','vlfee'],'Ít việc'],
 ['Nhập liệu','Khoảng 13 USD mỗi giờ, thuộc nhóm đông người chào nhất.',['upde'],'Bỏ qua'],
 ['Viết bài','Số tin giảm 54% từ 01/2025 tới 06/2026, mức giữa 100 USD.',['upwri'],'Bỏ qua']];
+/* Việc từ xa của nước ngoài: việc, mô tả, nguồn, bạn bỏ ra gì, kết luận */
+const XA=[
+['Thiết kế khóa học','Bạn làm phần hỏi chuyên gia và chốt nội dung. AI soạn kịch bản, câu hỏi, bản dịch. Chỉ 2 trong 30 tin xem được nhận người khắp nơi.','Khoảng 20 giờ làm 2 bài mẫu tiếng Anh',['idjob'],'Hợp người làm đào tạo'],
+['Chấm AI tiếng Việt','Tin ghi rõ nhận người ở Việt Nam trả từ 4 tới 20 USD mỗi giờ. Mức giữa của mọi tin là 25 USD. Bạn phải tự làm, không giao cho AI.','Vài giờ làm bài kiểm tra, 0 đồng',['aitr'],'Có tiền mau, không lớn lên được'],
+['Trợ lý vận hành cho shop nước ngoài','Người mới 4–7 USD mỗi giờ, người giỏi 12–18 USD. Biết nối phần mềm thì cao hơn khoảng 50–100%.','Tiếng Anh viết tốt, trực theo giờ của khách',['vavn','varate'],'Hợp để giao cho nhóm'],
+['Việc bán hàng ăn hoa hồng','Tin hứa “thu nhập không trần” mà không ghi lương cứng. Danh sách việc toàn cầu có nhiều tin kiểu này.','Giờ của bạn, không chắc có tiền',['vnjob'],'Bỏ qua']];
+/* Việc chia được cho nhóm: việc, mô tả, nguồn, kết luận */
+const DV=[
+['Bộ tài liệu đào tạo từ quy trình của khách','Chia thành kịch bản, slide, câu hỏi, lồng tiếng. AI làm nháp, mỗi người kiểm một phần. Một tin cho người ở Mỹ trả 80–90 USD mỗi giờ.',['idjob'],'Nên thử trước'],
+['Tự động hóa, có người kiểm mỗi ngày','Một phần tư số tin n8n trả trên 475 USD. Sau khi dựng xong, khách cần người kiểm kết quả đều đặn.',['n8n','upwa'],'Nên thử trước'],
+['Đăng và dọn sản phẩm cho shop','Mức giữa 25 USD cho Etsy, eBay và 60 USD cho Amazon. Làm từng việc lẻ thì lỗ.',['nmap'],'Chỉ nhận theo tháng'],
+['Nghiên cứu thị trường, tìm công ty','Mức giữa 80 USD, 38% tin nhận người mới.',['nmap'],'Cho người mới tập'],
+['Nhập liệu, phiên âm','Mức giữa 40 và 20 USD, thấp hơn tiền gửi thư chào để trúng một việc.',['nmap'],'Bỏ qua'],
+['Trực tin nhắn cho shop','Ở Việt Nam bán thời gian trả 25.000–30.000đ mỗi giờ, phải ngồi đúng ca. Bên bán AI nói 77% cuộc chat đã không cần người.',['page','page2','aicx'],'Không nên dạy dài']];
+/* Nguồn vốn: nơi, họ cho gì và đòi gì, nguồn, khi nào */
+const VON=[
+['MIT Solve','Giải 10.000 USD, có thêm giải 100.000 USD về việc làm. Thường không xét ý tưởng chưa chạy thử. Đợt 2027 đã đóng ngày 02/11/2026.',['solve','solve2'],'Khi có 10 người được trả công'],
+['Quỹ AI Opportunity Fund','Google.org đã cam kết 35 triệu USD cho châu Á. Tiền đi qua đối tác ở từng nước, ở Việt Nam là AI Education. Chưa thấy cách nộp đơn công khai.',['avpn','aiedu'],'Hỏi làm đơn vị đào tạo'],
+['Acumen Đông Nam Á','Chương trình cho người dẫn dắt, nhận người Việt. Đòi làm toàn thời gian ở tổ chức đã chạy tốt. Đợt này đóng ngày 06/12/2026.',['acumen'],'Khi làm toàn thời gian'],
+['Beneficial Returns','Cho doanh nghiệp xã hội vay 50.000–500.000 USD, xét dòng tiền trả nợ. Cần hỏi lại có nhận Việt Nam không.',['finta'],'Khi đã có dòng tiền đều'],
+['Touchstone Partners','Góp 200.000 tới 1 triệu USD vào công ty công nghệ ở Việt Nam.',['touch'],'Khi đã thành nền tảng']];
+/* Thư chào mẫu */
+const THU=[
+['Tài liệu đào tạo',`Hi [name],
+
+You need [topic] turned into training your team will actually finish. I build workplace training, and I would start by asking your expert five questions before writing anything.
+
+Here is a 5-minute sample I made on a similar topic: [link].
+
+I lead a small team in Vietnam. With your approval, teammates help with slides, quizzes and editing. I check every piece and stay your only contact.
+
+I can send the first module by [date] so you can judge it before we continue. Which part do new people get wrong most often today?
+
+[your name]`,'Hứa một bài mẫu trước, xin phép cho nhóm cùng làm, và kết bằng một câu hỏi.'],
+['Tự động hóa',`Hi [name],
+
+From your post, the slow part seems to be [manual step]. I would automate that one step first, test it on 20 of your real cases, and show you where it gets things wrong.
+
+Here is a short demo of a similar flow: [link].
+
+AI does the first pass. With your approval, a teammate of mine reviews the uncertain cases, and I am responsible for the result.
+
+I can have a working test by [date]. About how many of these do you handle each week?
+
+[your name]`,'Chỉ nhận một bước, thử trên 20 trường hợp thật, nói rõ có người kiểm.']];
 const CA=[
 ['Nhập kho, kho vận 40 người','2 người còn nửa người, chưa tính phí giữ',2.5,'kho'],
 ['Nhận đơn, trả lời khách, shop 25 người','35 triệu còn 10 triệu mỗi tháng, chưa tính phí giữ',2.9,'shop'],
@@ -212,4 +295,4 @@ const FACT=[
 ['50,9%','sản phẩm web nhỏ không có đồng nào trong 30 ngày gần nhất','mrr'],
 ['18 tháng','tuổi giữa của sản phẩm web vượt 5.000 USD mỗi tháng','mrr'],
 ['17,6 tỷ','là số tiền phải gửi tiết kiệm ở mức 6,8% để có 100 triệu mỗi tháng','bank']];
-if(typeof module!=='undefined')module.exports={M,S,MIX,NHOM,BC,CA,VIEC,JOB};
+if(typeof module!=='undefined')module.exports={M,S,MIX,NHOM,BC,CA,VIEC,JOB,XA,DV,VON,THU};

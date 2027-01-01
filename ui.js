@@ -1,14 +1,14 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY='ma-tran-kiem-tien.v1',P0={uu:30,von:10,thang:6,day:false,khach:false,code:true,ngai:false},C0={ng:2,lg:9.5,cat:60,th:3,phi:25},F0={gia:150,tr:5,tc:2.4,g:3,n:2,cu:0};
+const KEY='ma-tran-kiem-tien.v1',P0={uu:30,von:10,thang:6,day:false,khach:false,code:true,ngai:false},C0={ng:2,lg:9.5,cat:60,th:3,phi:25},F0={gia:150,tr:5,tc:2.4,g:3,n:2,cu:0},T0={gia:500,lam:50,quen:50,n:3,ql:6};
 const nf=(n,d=0)=>Number(n).toLocaleString('vi-VN',{maximumFractionDigits:d}),rg=(a,u='')=>(a[0]===a[1]?nf(a[0],1):nf(a[0],1)+'–'+nf(a[1],1))+u;
 const day=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,dv=s=>s.split('-').reverse().slice(0,2).map(Number).join('/');
 const plus=(s,n)=>{const[y,m,d]=s.split('-').map(Number);return day(new Date(y,m-1,d+n))},uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
-let D={p:{...P0},u:{...MIX[0].u},gt:10,x:[],c:{...C0},f:{...F0}},ok=true;
-try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)D={...D,...o,p:{...P0,...o.p},c:{...C0,...o.c},f:{...F0,...o.f}}}catch(e){}
+let D={p:{...P0},u:{...MIX[0].u},gt:10,x:[],c:{...C0},f:{...F0},t:{...T0}},ok=true;
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)D={...D,...o,p:{...P0,...o.p},c:{...C0,...o.c},f:{...F0,...o.f},t:{...T0,...o.t}}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D));ok=true}catch(e){ok=false}};
 const gm=id=>M.find(m=>m.id===id);
 const SO=M.filter(m=>!m.an).length;let tab='matran',sort='hop',fil='',open=null,tmr,ask='';
-const TAB=[['matran','Ma trận'],['catphi','Cắt chi phí'],['free','Freelance'],['duong','100 triệu'],['thu','Thử nghiệm'],['dautu','Đầu tư']];
+const TAB=[['matran','Ma trận'],['catphi','Cắt chi phí'],['free','Freelance'],['cau','Cầu nối việc'],['duong','100 triệu'],['thu','Thử nghiệm'],['dautu','Đầu tư']];
 const src=(k,t)=>`<a href="${S[k][1]}" target="_blank" rel="noopener noreferrer">${t||E(S[k][0])}</a>`;
 
 /* ---------- Ma trận ---------- */
@@ -118,8 +118,37 @@ function vFree(){return `<section class="band sky"><div class="wr"><h1>Nhận vi
  <div class="pn cal"><div>${FR.map(r=>`<label>${r[1]} <b id="of-${r[0]}">${r[5](D.f[r[0]])}</b><input type="range" id="f-${r[0]}" data-fr="${r[0]}" min="${r[2]}" max="${r[3]}" step="${r[4]}" value="${D.f[r[0]]}"></label>`).join('')}</div><div id="fq" aria-live="polite">${fq()}</div></div>
  <p class="sm2">Mức giữa 150 USD (${src('upwa','Upwatcher')}), 3–7% thư trúng (${src('giga','GigRadar')}), khoảng 2,4 USD mỗi thư (${src('conn','SnipeWork')}). Phí sàn tính 10%, mỗi thư 10 phút, giờ kiểm tra là ước tính.</p></div></section>
  <section class="band"><div class="wr"><h2>Loại việc nào đáng nhận</h2><div class="tl">${JOB.map(j=>`<div><div><b>${j[0]}</b><p>${j[1]}</p></div><div class="sm">${j[2].map(k=>src(k)).join(', ')}</div><b class="wn">${j[3]}</b></div>`).join('')}</div>
+ <h2>Việc từ xa của nước ngoài</h2><p>Ngoài Upwork, đây là những việc đang đăng trên các trang tuyển từ xa.</p><div class="tl">${XA.map(j=>`<div><div><b>${j[0]}</b><p>${j[1]}</p></div><div class="sm">Bỏ ra: ${j[2]}. ${j[3].map(k=>src(k)).join(', ')}</div><b class="wn">${j[4]}</b></div>`).join('')}</div>
  <h2>Ba điều cần biết trước</h2><ol class="ch3"><li><b>AI chưa làm trọn được</b><p>AI mạnh nhất đạt 52,9% trong 240 việc thật, khi đề bài rõ và không cần họp với khách (${src('rli','BenchLeader')}). Phần còn lại cần người sửa.</p></li><li><b>Đừng cho AI tự bấm trên Upwork</b><p>Upwork cấm công cụ tự động chưa được duyệt, có thể khóa tài khoản (${src('upbot','quy định')}). Bạn chép tin việc cho AI, rồi tự gửi thư.</p></li><li><b>Việc bắt đóng tiền trước là lừa đảo</b><p>Khách thật không bắt đặt cọc, nạp tiền hay mua gói để nhận việc. Chỉ làm khi sàn đã giữ tiền của khách.</p></li></ol>
  <p><button class="bt" data-k="open" data-id="freelance">Xem cách thử trong 30 ngày</button></p></div></section>`}
+const TP=[['nho','Việc nhỏ 50 USD',{gia:50,quen:0}],['vua','Việc vừa 150 USD',{gia:150,quen:30}],['lon','Việc lớn 500 USD',{gia:500,quen:50}]];
+function tq(){const k=tcalc(D.t),am=k.mot<=0,w=v=>Math.max(0,v)/Math.max(k.g,k.lam+k.san+k.thu)*100;
+ return `<p class="dong">Khách trả ${nf(D.t.gia)} USD, bạn ${am?'lỗ':'còn'} <b>${nf(Math.abs(k.mot),1)}</b> triệu</p>
+ <div class="st tall" role="img" aria-label="Người làm ${nf(k.lam,1)} triệu, phí sàn ${nf(k.san,1)}, thư chào ${nf(k.thu,1)}, bạn ${nf(k.mot,1)}"><i class="c-l" style="width:${w(k.lam)}%"></i><i class="c-x" style="width:${w(k.san+k.thu)}%"></i><i class="c-p" style="width:${w(k.mot)}%"></i></div>
+ <p class="lg"><span><i class="dt c-l"></i>Người làm ${nf(k.lam,1)} triệu</span><span><i class="dt c-x"></i>Phí sàn và thư chào ${nf(k.san+k.thu,1)} triệu</span><span><i class="dt c-p"></i>Bạn ${nf(k.mot,1)} triệu</span></p>
+ <div class="k3 sl"><div><b>${nf(k.cong,1)}</b><p>triệu trả cho nhóm mỗi tháng</p></div><div class="${k.con<0?'bad':''}"><b>${nf(k.con,1)}</b><p>triệu bạn còn, với ${D.t.n} việc</p></div><div class="${am?'bad':''}"><b>${am?'Không tới':nf(k.can)}</b><p>${am?'vì mỗi việc đang lỗ':'việc mỗi tháng để có 100 triệu'}</p></div></div>
+ <p class="vd"><b>${am?'Đừng nhận.':k.can>60?'Chỉ để tập.':'Đáng làm.'}</b> ${am?'Tiền gửi thư chào và tiền công đã hơn tiền khách trả.':`Mỗi việc trả được khoảng ${nf(Math.round(k.gio))} giờ công ở mức 100.000đ. Tới 100 triệu thì mất khoảng ${nf(Math.round(k.hcan))} giờ mỗi tháng, ${k.hcan>160?'nên phải có trưởng nhóm làm thay':'bằng một công việc'}.`}</p>`}
+const TR=[['gia','Khách trả mỗi việc',25,1500,25,v=>nf(v)+' USD'],['lam','Trả cho người làm',30,80,5,v=>v+'% giá việc'],['quen','Việc đến từ khách quen',0,100,10,v=>v+'%'],['n','Số việc mỗi tháng',1,40,1,v=>v+' việc'],['ql','Giờ bạn lo cho mỗi việc',1,20,1,v=>v+' giờ']];
+function vCau(){return `<section class="band sky"><div class="wr"><h1>Mang việc nước ngoài về cho người Việt</h1><p class="big">Bạn nhận việc, thu tiền và chịu trách nhiệm. AI làm nháp và dịch. Người mất việc, người chăm con nhỏ làm phần của họ bằng tiếng Việt, vào giờ họ chọn.</p>
+ <div class="chs">${TP.map(p=>chip('tp',p[1],D.t.gia===p[2].gia&&D.t.quen===p[2].quen,`data-id="${p[0]}"`)).join('')}</div>
+ <div class="pn cal"><div>${TR.map(r=>`<label>${r[1]} <b id="ot-${r[0]}">${r[5](D.t[r[0]])}</b><input type="range" id="t-${r[0]}" data-tr="${r[0]}" min="${r[2]}" max="${r[3]}" step="${r[4]}" value="${D.t[r[0]]}"></label>`).join('')}</div><div id="tq" aria-live="polite">${tq()}</div></div>
+ <p class="sm2">Mỗi việc mới tính 20 thư chào, mỗi thư 2,4 USD (${src('giga','GigRadar')}, ${src('conn','SnipeWork')}). Sàn tính 10%, tài khoản nhóm 20 USD mỗi tháng (${src('upag','nguồn')}). Phần trả người làm, khách quen và giờ là giả định. Chưa trừ thuế và phí chuyển tiền.</p></div></section>
+ <section class="band"><div class="wr"><h2>Việc nào chia được cho nhóm</h2><div class="tl">${DV.map(j=>`<div><div><b>${j[0]}</b><p>${j[1]}</p></div><div class="sm">${j[2].map(k=>src(k)).join(', ')}</div><b class="wn">${j[3]}</b></div>`).join('')}</div>
+ <h2>Vì sao cần người làm cầu nối</h2><div class="f4">
+ <div><b>2.000 người</b><p>được nghiên cứu: chỉ đào tạo và cố vấn thì việc và tiền trên mạng không tăng rõ. Báo cáo khuyên dùng mô hình trung gian. ${src('wb','Nguồn')}</p></div>
+ <div><b>1,9 triệu</b><p>lao động Việt Nam chưa được dùng hết trong quý III/2026. ${src('nso3','Nguồn')}</p></div>
+ <div><b>47,5%</b><p>phụ nữ không đi làm nói vì việc riêng hoặc gia đình, nam là 18,9%. Số năm 2018. ${src('ilo','Nguồn')}</p></div>
+ <div><b>7,23 triệu</b><p>thu nhập trung bình mỗi tháng của lao động nữ năm 2025. ${src('nsonu','Nguồn')}</p></div></div>
+ <p>Mất việc vì AI chưa hiện rõ trong số chung ở Việt Nam: thất nghiệp quý III/2026 là 2,22%, bằng năm trước. 29 ngân hàng giảm hơn 3.700 người trong 9 tháng, do tái cấu trúc và công nghệ (${src('nganh','CafeBiz')}). Khi kể chuyện này, hãy dùng người thật thay vì nói có làn sóng.</p>
+ <h2>Ai đã làm giống vậy</h2><div class="tl"><div><div><b>EqualReach, Anh</b><p>Nhận việc của công ty Anh, Mỹ rồi giao cho nhóm người tị nạn. Năm 2024 có 106 người có việc, các nhóm nhận hơn 75.000 USD. Có tài trợ trước, đầu 2025 có nhà đầu tư góp vốn.</p></div><div class="sm">${src('equal')}, ${src('equal2')}</div><b class="wn">Giống ý tưởng này nhất</b></div>
+ <div><div><b>Na'amal</b><p>26 người học nhận hơn 20.000 USD trong nửa đầu 2024, khoảng 770 USD mỗi người.</p></div><div class="sm">${src('naamal')}</div><b class="wn">Làm nhỏ vẫn có kết quả</b></div>
+ <div><div><b>Digital Divide Data, Campuchia và Lào</b><p>Khoảng 1.045 người, thu 10,3 triệu USD, lãi trước thuế và khấu hao khoảng 5%.</p></div><div class="sm">${src('ddd')}</div><b class="wn">Lớn được, lãi mỏng</b></div></div>
+ <h2>Luật chơi</h2><ol class="ch3"><li><b>Xin khách đồng ý trước</b><p>Upwork cho giao lại việc khi khách đã biết và đồng ý. Không được cho mượn tài khoản (${src('upsub','quy định')}).</p></li><li><b>Trả người làm trước khi tính lãi</b><p>Không thu phí của người đang cần việc. Nói rõ tiền công trước khi họ bắt tay vào làm.</p></li><li><b>Nhận việc về khác với giới thiệu việc làm</b><p>Giới thiệu người cho công ty khác tuyển có quy định riêng, và từ 01/07/2026 tới 28/02/2027 phải báo Sở Nội vụ trước 5 ngày làm việc (${src('gtvl','nguồn')}). Nếu mở thành sàn, hãy hỏi luật sư.</p></li></ol>
+ <h2>Gọi vốn khi nào</h2><p>Các quỹ dưới đây đều cần kết quả thật, không chỉ ý tưởng. Từ người đầu tiên, hãy ghi bốn số: bao nhiêu người có việc, đã trả họ bao nhiêu, mỗi giờ họ nhận bao nhiêu, mấy khách quay lại.</p>
+ <div class="tl">${VON.map(j=>`<div><div><b>${j[0]}</b><p>${j[1]}</p></div><div class="sm">${j[2].map(k=>src(k)).join(', ')}</div><b class="wn">${j[3]}</b></div>`).join('')}</div>
+ <p>Đăng ký doanh nghiệp xã hội thì phải dùng ít nhất 51% lãi sau thuế mỗi năm cho mục tiêu xã hội (${src('dnxh','nguồn')}). Nếu muốn lấy lãi về sống, công ty thường vẫn gọi được vốn: EqualReach cũng đăng ký là công ty.</p>
+ <h2>Thư chào mẫu</h2><p>Thay phần trong ngoặc vuông bằng thông tin thật. Chỉ gửi khi đã có bài mẫu để dẫn link.</p>${THU.map((t,i)=>`<details class="thu"><summary>${t[0]}</summary><p>${t[2]}</p><pre>${E(t[1])}</pre><p><button class="tx" data-k="tcopy" data-id="${i}">Chép thư</button></p></details>`).join('')}
+ <p><button class="bt" data-k="open" data-id="cau">Xem cách thử trong 30 ngày</button></p></div></section>`}
 function vDauTu(){return `<section class="band sky"><div class="wr"><h1>Chỉ mua khi đã có lý do</h1><p class="big">Phần lớn cách đáng thử trước chỉ cần dưới 5 triệu. Thứ tốn nhất là giờ của bạn.</p></div></section>
  <section class="band"><div class="wr">${TOOL.map(g=>`<h2>${g[0]}</h2><div class="tl">${g[1].map(r=>`<div><div><b>${r[0]}</b><p>${r[1]}</p></div><div class="sm">${r[2]?'Dùng cho: '+r[2]:''}</div><b class="wn">${r[3]}</b></div>`).join('')}</div>`).join('')}
  <h2>Luật cần để ý</h2><ul><li><b>Nội dung AI:</b> video mô phỏng người thật hoặc dựng lại sự kiện có thật phải gắn nhãn, từ 01/05/2026 (${src('nhan','Luật Long Phan')}).</li><li><b>YouTube:</b> video làm hàng loạt theo khuôn không được kiếm tiền (${src('slop','TechCrunch')}).</li><li><b>Đang đi làm:</b> đọc hợp đồng lao động về làm thêm và quyền sở hữu tài liệu trước khi bán.</li></ul>
@@ -136,7 +165,7 @@ function detail(m){const d=need(m),q=score(m,D.p);return `<h2 id="dh"><i class="
  <h3>Nguồn</h3><ul class="nl">${m.ng.map(k=>`<li>${src(k)} <small>${S[k][2]}</small></li>`).join('')}</ul>`}
 
 /* ---------- Khung ---------- */
-function render(top){const V={matran:vMatran,catphi:vCatphi,free:vFree,duong:vDuong,thu:vThu,dautu:vDauTu};$('#app').innerHTML=V[tab]();$$('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.id===tab?'page':'false'));if(tab==='matran')scatter();if(top)scrollTo(0,0)}
+function render(top){const V={matran:vMatran,catphi:vCatphi,free:vFree,cau:vCau,duong:vDuong,thu:vThu,dautu:vDauTu};$('#app').innerHTML=V[tab]();$$('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.id===tab?'page':'false'));if(tab==='matran')scatter();if(top)scrollTo(0,0)}
 function go(t){if(!TAB.some(x=>x[0]===t))t='matran';tab=t;ask='';if(location.hash.slice(1)!==t)history.replaceState(null,'','#'+t);render(true)}
 const dlg=$('#dl');function show(id){open=id;$('#db').innerHTML=detail(gm(id));if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
 function toast(t){const e=$('#to');e.textContent=t;e.hidden=false;clearTimeout(tmr);tmr=setTimeout(()=>{e.hidden=true},3500)}
@@ -145,6 +174,8 @@ const txt=x=>{const m=gm(x.m),s=expSum(x);return `Kết quả thử: ${m.t} (t�
 document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b||e.target.closest('a'))return;const k=b.dataset.k,id=b.dataset.id,x=D.x.find(x=>x.id===id);
  if(k==='tab')go(id);else if(k==='open')show(id);else if(k==='close')dlg.close();
  else if(k==='tog'){D.p[id]=!D.p[id];sort='hop';save();keep()}
+ else if(k==='tcopy')navigator.clipboard?.writeText(THU[id][1]).then(()=>toast('Đã chép thư'),()=>toast('Chưa chép được, hãy bôi đen rồi chép'));
+ else if(k==='tp'){Object.assign(D.t,TP.find(p=>p[0]===id)[2]);save();keep()}
  else if(k==='fil'){fil=id;keep()}
  else if(k==='mix'){D.u={...MIX.find(m=>m.id===id).u};save();keep()}
  else if(k==='un'){D.u[id]=Math.max(0,(D.u[id]||0)+ +b.dataset.n);save();keep()}
@@ -161,13 +192,14 @@ function keep(){const y=scrollY,a=document.activeElement,i=a?.id,s=a?.dataset?.k
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('g.pt')){e.preventDefault();show(e.target.dataset.id)}});
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset.p){D.p[t.dataset.p]=+t.value;sort='hop';const s=$('#sort');if(s)s.value='hop';save();if(t.id==='von')$('#o-von').textContent=t.value+' triệu';if(t.id==='thang')$('#o-thang').textContent=t.value+' tháng';$('#tb').innerHTML=rows()}
  else if(t.dataset.c){D.c[t.dataset.c]=+t.value;save();$('#o-'+t.dataset.c).textContent=CR.find(r=>r[0]===t.dataset.c)[5](+t.value);$('#kq').innerHTML=kq()}
+ else if(t.dataset.tr){D.t[t.dataset.tr]=+t.value;save();$('#ot-'+t.dataset.tr).textContent=TR.find(r=>r[0]===t.dataset.tr)[5](+t.value);$('#tq').innerHTML=tq();$$('[data-k=tp]').forEach(b=>{const p=TP.find(p=>p[0]===b.dataset.id)[2];b.setAttribute('aria-pressed',D.t.gia===p.gia&&D.t.quen===p.quen)})}
  else if(t.dataset.fr){D.f[t.dataset.fr]=+t.value;save();$('#of-'+t.dataset.fr).textContent=FR.find(r=>r[0]===t.dataset.fr)[5](+t.value);$('#fq').innerHTML=fq()}
  else if(t.id==='gt'){D.gt=+t.value;save();keep()}});
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='sort'){sort=t.value;$('#tb').innerHTML=rows()}
  else if(t.dataset.u){D.u[t.dataset.u]=Math.min(1e6,Math.round(num(t.value)));save();keep()}
  else if(t.id==='uadd'&&t.value){D.u[t.value]=1;save();keep()}
  else if(t.dataset.qd){D.x.find(x=>x.id===t.dataset.qd).qd=t.value;save();keep()}
- else if(t.id==='bin'&&t.files[0])t.files[0].text().then(s=>{const o=JSON.parse(s);if(!Array.isArray(o.x)||typeof o.p!=='object')throw 0;const C=n=>num(n);D={p:{...P0},gt:C(o.gt)||10,u:{},x:[],c:{...C0}};for(const k in C0)if(typeof o.c?.[k]==='number')D.c[k]=o.c[k];D.f={...F0};for(const k in F0)if(typeof o.f?.[k]==='number')D.f[k]=o.f[k];for(const k in P0)if(typeof o.p[k]===typeof P0[k])D.p[k]=o.p[k];for(const k in o.u||{})if(gm(k))D.u[k]=Math.round(C(o.u[k]));
+ else if(t.id==='bin'&&t.files[0])t.files[0].text().then(s=>{const o=JSON.parse(s);if(!Array.isArray(o.x)||typeof o.p!=='object')throw 0;const C=n=>num(n);D={p:{...P0},gt:C(o.gt)||10,u:{},x:[],c:{...C0}};for(const k in C0)if(typeof o.c?.[k]==='number')D.c[k]=o.c[k];D.f={...F0};for(const k in F0)if(typeof o.f?.[k]==='number')D.f[k]=o.f[k];D.t={...T0};for(const k in T0)if(typeof o.t?.[k]==='number')D.t[k]=o.t[k];for(const k in P0)if(typeof o.p[k]===typeof P0[k])D.p[k]=o.p[k];for(const k in o.u||{})if(gm(k))D.u[k]=Math.round(C(o.u[k]));
   D.x=o.x.filter(x=>gm(x.m)&&/^\d{4}-\d\d-\d\d$/.test(x.tu)).map(x=>({id:uid(),m:x.m,tu:x.tu,qd:QD[x.qd]?x.qd:'dang',log:(Array.isArray(x.log)?x.log:[]).filter(l=>/^\d{4}-\d\d-\d\d$/.test(l.d)).map(l=>({d:l.d,gio:C(l.gio),chi:C(l.chi),thu:C(l.thu),ghi:String(l.ghi||'').slice(0,300)}))}));save();render();toast('Đã nạp bản sao lưu')}).catch(()=>toast('File này không đúng bản sao lưu'))});
 document.addEventListener('submit',e=>{const f=e.target;if(!f.dataset.f)return;e.preventDefault();const x=D.x.find(x=>x.id===f.dataset.f),v=n=>f.elements[n].value;if(!num(v('gio'))&&!num(v('chi'))&&!num(v('thu'))&&!v('ghi').trim())return toast('Nhập ít nhất một ô');x.log.unshift({d:v('d'),gio:num(v('gio')),chi:num(v('chi')),thu:num(v('thu')),ghi:v('ghi').trim().slice(0,300)});save();keep();toast('Đã ghi')});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
