@@ -248,7 +248,7 @@ You need [topic] turned into training your team will actually finish. I build wo
 
 Here is a 5-minute sample I made on a similar topic: [link].
 
-I lead a small team in Vietnam. With your approval, teammates help with slides, quizzes and editing. I check every piece and stay your only contact.
+With your approval, a teammate in Vietnam may help with slides, quizzes and editing. I check every piece and stay your only contact.
 
 I can send the first module by [date] so you can judge it before we continue. Which part do new people get wrong most often today?
 
@@ -259,7 +259,7 @@ From your post, the slow part seems to be [manual step]. I would automate that o
 
 Here is a short demo of a similar flow: [link].
 
-AI does the first pass. With your approval, a teammate of mine reviews the uncertain cases, and I am responsible for the result.
+AI does the first pass. With your approval, a teammate may review the uncertain cases, and I am responsible for the result.
 
 I can have a working test by [date]. About how many of these do you handle each week?
 
