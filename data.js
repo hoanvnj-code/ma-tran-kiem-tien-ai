@@ -42,31 +42,46 @@ bank:['CafeF, lãi suất 12 tháng ngày 31/12/2026','https://cafef.vn/ngay-31-
 tax1:['VnEconomy, ba ngưỡng thuế từ 2027','https://vneconomy.vn/ba-nguong-tinh-thue-doanh-thu-tu-nam-2027-voi-ho-kinh-doanh-thuong-mai-dien-tu.htm','2026'],
 tax2:['CafeF, KOL và cá nhân làm dịch vụ nộp thuế','https://cafef.vn/kol-koc-nop-thue-ra-sao-co-phai-dang-ky-kinh-doanh-188260728154243395.chn','28/07/2026'],
 nhan:['Luật Long Phan, gắn nhãn nội dung AI','https://luatlongphan.vn/gan-nhan-noi-dung-ai','2026'],
+kho:['AI Ops, ca kho vận 40 người','https://aiops.vn/case-study-logistics-inventory-automation-ai/','02/02/2026, bên bán tự kể'],
+shop:['AI Ops, ca shop thời trang 25 người','https://aiops.vn/case-study-ecommerce-automation-cskh-ai/','31/01/2026, bên bán tự kể'],
+mona:['MONA, ca kế toán chuỗi 22 chi nhánh','https://mona.media/ung-dung-ai-cho-phong-ke-toan/','05/08/2026, bên bán tự kể'],
+easy:['Người Quan Sát, AI trong bán lẻ, ca Easymart','https://nguoiquansat.vn/chuyen-gia-tiet-lo-cach-ai-giup-nha-ban-le-giam-toi-25-quy-luong-333164.html','13/12/2026'],
+ocd:['OCD, chi phí triển khai AI cho doanh nghiệp nhỏ','https://ocd.vn/chi-phi-trien-khai-ai-agent-cho-doanh-nghiep-nho/','24/04/2026, số ước tính'],
+mimo:['MIMO, giá chatbot AI theo tháng','https://mimo.com.vn/chi-phi-trien-khai-chatbot-ai-doanh-nghiep-nho-2026/','04/05/2026, nơi bán chatbot'],
+luong:['JobsGO, lương nhóm nhập liệu, 363 mẫu','https://jobsgo.vn/luong-nganh-nhap-lieu-luu-tru.html','đọc 02/01/2027'],
+vinf:['Công Thương, khảo sát 1.509 tổ chức về AI','https://congthuong.vn/gan-56-doanh-nghiep-viet-chua-co-y-dinh-ung-dung-ai-483807.html','04/12/2026'],
+mit:['Fortune dẫn MIT NANDA, AI ở doanh nghiệp','https://finance.yahoo.com/news/mit-report-95-generative-ai-105412686.html','18/08/2025'],
+nhatanh:['Nhật Anh AI, các dịch vụ đang bán','https://nhatanh.ai/','đọc 02/01/2027, không công khai giá'],
+softviet:['Soft Việt, giá phần mềm xưởng in, bao bì','https://softviet.vn/bang-gia-phan-mem-in-an.html','bảng giá 2026'],
 zalo:['Jason, giá Zalo OA và chatbot','https://jason.vn/kien-thuc/chatbot-zalo-ai','19/11/2026']
 };
 /* von: vốn đầu; dau: số tháng tới đồng đầu tiên; thu: thu mỗi tháng quanh tháng 12 khi làm 10 giờ/tuần;
    td: nghỉ hẳn một tháng thì còn khoảng mấy % tiền; don: [đơn vị, giá, giờ cho mỗi đơn vị, số đơn vị ghi thêm] */
 const M=[
-{id:'phongban',t:'Dạy AI cho một phòng ban',g:'sm',bc:'b',mo:'Công ty trả tiền để một phòng học dùng AI ngay trên việc của họ.',von:[0,5],dau:[1,3],thu:[10,40],td:0,can:['day','khach','hinh'],don:['ngày dạy',20,20],
- vi:'1 ngày dạy mỗi 2 tháng tới 2 ngày mỗi tháng, giá 20 triệu/ngày. Giá niêm yết: 18 triệu cho 2 ngày (GoUp), 27–45 triệu cho 1 ngày không tùy chỉnh (Vinalink).',
- duoc:'51,8% doanh nghiệp được Navigos hỏi chưa tổ chức đào tạo AI.',hong:'Chốt khách lâu, và nghỉ dạy là hết tiền.',len:'Bài dạy lặp lại được thì thành giáo trình cấp phép và khóa quay sẵn.',
+{id:'phongban',t:'Dạy AI cho một phòng ban',g:'sm',bc:'b',mo:'Công ty trả tiền để một phòng học dùng AI ngay trên việc của họ.',von:[0,5],dau:[2,6],thu:[0,20],td:0,can:['day','khach','hinh'],don:['ngày dạy',20,20],
+ vi:'0 tới 1 ngày dạy mỗi tháng, giá 20 triệu/ngày. Giá niêm yết: 18 triệu cho 2 ngày (GoUp), 27–45 triệu cho 1 ngày không tùy chỉnh (Vinalink).',
+ duoc:'51,8% doanh nghiệp được Navigos hỏi chưa tổ chức đào tạo AI. Con số này chưa nói họ sẽ trả tiền.',hong:'Ai cũng hỏi được AI để có lộ trình học riêng, nên lớp dạy công cụ khó bán. Nghỉ dạy là hết tiền.',len:'Dạy kèm một giải pháp đã cắt được chi phí, không bán riêng lớp.',
  thu30:[30,25,1,'Soạn một buổi 3 giờ cho đúng một phòng ban. Nhắn 15 người quen ở công ty, hẹn nói chuyện với 5 người.','1 công ty trả từ 10 triệu, hoặc 3 công ty xin báo giá.','Nói chuyện đủ 5 người mà không ai xin báo giá: đổi vấn đề chào bán, thử thêm một lần.'],ng:['goup','vina','free','navi']},
 {id:'thuengoai',t:'Phòng đào tạo thuê ngoài theo tháng',g:'sm',bc:'b',mo:'Làm đào tạo hoặc cố vấn AI cho một công ty, thu phí đều mỗi tháng.',von:[0,5],dau:[3,6],thu:[10,35],td:0,can:['day','khach'],don:['khách mỗi tháng',25,28],
  vi:'Nửa khách tới 1,5 khách, giá 25 triệu/tháng. Giá niêm yết tìm được: 49 triệu/tháng (Freemind, đăng từ 2022). Ở đây lấy thấp hơn vì bán một mình.',
  duoc:'Tiền đều hơn dạy từng buổi.',hong:'Mỗi khách ăn gần 30 giờ mỗi tháng, 4 khách là kín một công việc toàn thời gian.',len:'Quy trình dùng lại được giữa các khách.',
  thu30:[60,35,1,'Chào gói 4 tuần cho một chuỗi: người mới làm đúng việc trong tuần đầu.','1 khách trả gói thử và muốn nói chuyện gói tháng.','Chào 8 nơi mà không nơi nào nhận gói thử.'],ng:['free','goup','navi']},
-{id:'lop',t:'Lớp AI trực tuyến có người dạy',g:'sm',bc:'b',mo:'Mở lớp buổi tối cho người đi làm, 3 đến 4 buổi.',von:[3,15],dau:[2,4],thu:[3,15],td:5,can:['day','hinh'],don:['học viên',2,1.5],
- vi:'2 tới 8 học viên mỗi tháng, giá 2 triệu. Lớp 4 buổi cùng loại đang bán 1.999.000đ (CyberSoft).',
- duoc:'Thử nhanh, biết ngay người học muốn gì.',hong:'Rất đông người dạy. Cứ 100 người đăng ký học thử thì khoảng 3–5 người mua.',len:'Ghi hình lại thành khóa quay sẵn.',
+{id:'lop',t:'Lớp AI trực tuyến có người dạy',g:'sm',bc:'b',mo:'Mở lớp buổi tối cho người đi làm, 3 đến 4 buổi.',von:[3,15],dau:[2,4],thu:[0,10],td:5,can:['day','hinh'],don:['học viên',2,1.5],
+ vi:'0 tới 5 học viên mỗi tháng, giá 2 triệu. Lớp 4 buổi cùng loại đang bán 1.999.000đ (CyberSoft).',
+ duoc:'Thử nhanh, biết ngay người học muốn gì.',hong:'Rất đông người dạy, và người học tự hỏi AI được. Cứ 100 người đăng ký học thử thì khoảng 3–5 người mua.',len:'Ghi hình lại thành khóa quay sẵn.',
  thu30:[45,30,3,'Một buổi học thử miễn phí 90 phút, rồi mở lớp 4 buổi cho nhóm nhỏ.','10 người trả tiền từ 1 triệu.','Dưới 50 người đăng ký học thử, hoặc dưới 3 người mua.'],ng:['cyber','amy']},
 {id:'elearning',t:'Làm bài giảng e-learning cho công ty',g:'sm',bc:'b',mo:'Biến tài liệu đào tạo của công ty thành bài học số, AI lo phần dựng.',von:[2,10],dau:[2,4],thu:[5,25],td:0,can:['day','khach'],don:['bài giảng',15,20],
  vi:'1 bài mỗi 3 tháng tới gần 2 bài mỗi tháng, giá 15 triệu. Giá niêm yết: 5–15 triệu bài cơ bản, 15–50 triệu bài có tương tác (E-Design).',
  duoc:'Người có nghề đào tạo hiểu nội dung hơn thợ dựng.',hong:'AI làm giá giảm dần, khách có thể tự làm.',len:'Bộ mẫu bài giảng bán lại nhiều nơi.',
  thu30:[45,30,2,'Làm mẫu 1 bài 5 phút từ quy trình giả. Gửi 10 người làm nhân sự.','1 đơn từ 8 triệu.','10 người xem mẫu mà không ai hỏi giá.'],ng:['edes']},
-{id:'tudong',t:'Tự động hóa và chatbot cho công ty',g:'sm',bc:'b',mo:'Nối mail, Sheet, Zalo và AI để bớt việc tay cho một công ty.',von:[2,10],dau:[2,5],thu:[5,18],td:15,can:['code','khach'],don:['dự án',30,45],
- vi:'2 tới 7 dự án trong năm, giá 30 triệu, chia đều 12 tháng. Số hóa quy trình đang niêm yết 30–80 triệu (GoUp). Năm đầu thường chỉ có 3–6 hợp đồng (Layer3Labs, Mỹ).',
- duoc:'Giá trị mỗi dự án cao, có thêm phí bảo trì.',hong:'Hỏng giữa đêm là mình phải sửa. Cần hiểu kỹ thuật.',len:'Một quy trình bán lặp lại cho cùng một ngành.',
- thu30:[45,40,3,'Chọn một việc tay ở một ngành mình biết, dựng bản chạy thật bằng dữ liệu giả.','1 khách đặt cọc từ 10 triệu.','Demo cho 6 nơi mà không nơi nào đặt cọc.'],ng:['goup','l3','zalo']},
+{id:'tudong',t:'Giải pháp AI cắt chi phí một việc',g:'sm',bc:'b',mo:'Tìm một việc tay đang tốn nhiều người, dùng AI làm thay phần lớn, thu phí làm ban đầu và phí giữ hằng tháng.',von:[2,10],dau:[2,5],thu:[5,30],td:30,tdm:0,can:['code','khach'],don:['dự án mới',35,45],nd:'2 dự án mới và 10 khách trả phí tháng',ndh:120,
+ vi:'1 tới 6 dự án trong năm, giá 35 triệu, cộng 1 tới 4 khách giữ phí 3 triệu/tháng. Giá đang thấy: 30–60 triệu cho tự động hóa nội bộ (OCD), 35 và 45 triệu ở hai ca thật (AI Ops), 380 triệu cho một chuỗi 22 chi nhánh (MONA). Năm đầu thường có 3–6 hợp đồng (Layer3Labs, Mỹ).',
+ duoc:'Khách trả từ tiền họ bớt được, nên không phải thuyết phục vì sao cần AI. Theo MIT, việc hậu cần nội bộ là nơi AI sinh lời rõ nhất, và mua ngoài thành công khoảng 67%, gấp ba tự làm.',hong:'Phải đo được số trước và sau. Hỏng là mình phải sửa. Việc quá phổ biến thì khách mua phần mềm vài triệu mỗi năm.',len:'Một giải pháp bán lại cho cùng ngành, mỗi lần làm nhanh hơn và thêm một phí tháng.',
+ thu30:[30,30,1,'Tìm 8 doanh nghiệp có từ 2 người làm cùng một việc tay. Hỏi mấy người, mấy giờ, lương bao nhiêu, rồi đưa bảng tính tiết kiệm. Dựng bản chạy thử bằng dữ liệu giả cho nơi tốn nhất.','1 nơi đặt cọc từ 10 triệu, hoặc 3 nơi đưa số thật và xin báo giá.','Hỏi đủ 8 nơi mà không nơi nào đưa số, hoặc nơi nào cũng bớt được dưới 10 triệu mỗi tháng: đổi ngành hoặc đổi việc.'],ng:['kho','shop','mona','ocd','l3','mit','nhatanh']},
+{id:'phithang',an:true,t:'Phí giữ giải pháp hằng tháng',g:'sp',bc:'c',mo:'Khách đã dùng giải pháp trả phí đều để nó chạy tốt: sửa lỗi, chỉnh câu lệnh, báo cáo số tiết kiệm.',von:[0,2],dau:[3,6],thu:[3,12],td:70,can:['code','khach'],don:['khách mỗi tháng',3,3],
+ vi:'Phần tiền này đã nằm trong cách “Giải pháp AI cắt chi phí một việc”. Tính 3 triệu/tháng, bằng khoảng một phần tư số khách bớt được khi hai người nhập liệu còn làm 40% việc.',
+ duoc:'Tiền vào đều mà không phải bán lại từ đầu.',hong:'Khách bỏ khi không còn thấy số tiết kiệm.',len:'Báo cáo một trang mỗi tháng: bớt được bao nhiêu tiền.',
+ thu30:[30,10,0,'Gửi khách đầu tiên một trang số trước và sau.','Khách trả phí tháng thứ hai.','Khách tự chạy được mà không cần mình.'],ng:['ocd','mimo','luong']},
 {id:'videothue',t:'Làm video AI theo đơn',g:'sm',bc:'b',mo:'Dựng video giới thiệu, hướng dẫn, đào tạo cho công ty.',von:[2,10],dau:[1,2],thu:[3,12],td:0,can:[],don:['video 3–5 phút',3,5],
  vi:'1 tới 4 video mỗi tháng, giá 3 triệu. Giá niêm yết: 3,5 triệu cho video đào tạo 3–5 phút (Dengi), 3–10 triệu (1988 Media).',
  duoc:'Có tiền nhanh, không cần đông người theo dõi.',hong:'34 video mỗi tháng mới tới 100 triệu. Giá đang bị kéo xuống.',len:'Gói tháng cho khách quen.',
@@ -138,20 +153,31 @@ const M=[
 ];
 /* Ghép nguồn thu: số đơn vị mỗi tháng */
 const MIX=[
-{id:'nhanh',t:'Mau có tiền nhất',d:'Dạy và làm cho công ty. Nghỉ là hết.',u:{phongban:3,thuengoai:1,elearning:1}},
-{id:'nua',t:'Một phần tự chạy',d:'Giữ vài khách, bán lại bài đã dạy.',u:{phongban:2,thuengoai:1,giaotrinh:12,khoa:20,congdong:25}},
-{id:'tudong',t:'Gần như tự chạy',d:'Chỉ bán sản phẩm số. Rất ít người bán được chừng này.',u:{giaotrinh:30,khoa:70,webapp:60,mau:60}}
+{id:'nhanh',t:'Bán giải pháp',d:'Làm cho doanh nghiệp, rồi giữ phí tháng. Nhanh có tiền nhất.',u:{tudong:2,phithang:10}},
+{id:'nua',t:'Gần một nửa tự chạy',d:'Bớt dự án mới, giữ nhiều khách phí tháng, bán kèm sản phẩm số.',u:{tudong:1,phithang:15,giaotrinh:7,khoa:10,mau:30}},
+{id:'tudong',t:'Gần như tự chạy',d:'Sống bằng phí tháng và sản phẩm số. Rất ít người bán được chừng này.',u:{phithang:20,giaotrinh:10,webapp:100,mau:34}}
 ];
+/* Các ca đã kể số: trước đây tốn 10 đồng thì còn mấy đồng */
+const CA=[
+['Nhập kho, kho vận 40 người','2 người còn nửa người, chưa tính phí giữ',2.5,'kho'],
+['Nhận đơn, trả lời khách, shop 25 người','35 triệu còn 10 triệu mỗi tháng, chưa tính phí giữ',2.9,'shop'],
+['Nhập liệu kế toán, chuỗi siêu thị Easymart','5 người còn khoảng một nửa, tự làm trong 4 quý',5,'easy'],
+['Kế toán, chuỗi 22 chi nhánh','118 triệu còn 90 triệu mỗi tháng, đã tính phí giữ 10 triệu nhưng chưa tính 380 triệu làm ban đầu',7.6,'mona']];
+const VIEC=[
+['Gõ đơn từ Zalo, mail vào phần mềm','Hai người trở lên gõ lại cùng một thứ.','Việc lặp lại nhiều nhất, dễ đo nhất.','Nên hỏi trước'],
+['Đọc hóa đơn, đối chiếu tiền','Cuối tháng kế toán mất nhiều ngày để khớp sổ.','Một hóa đơn từ 4 phút còn 25 giây ở ca của MONA. Sai là mất tiền, nên vẫn cần người duyệt.','Nên hỏi trước'],
+['Trả lời câu hỏi lặp lại, nhận đơn','Có người trực tin nhắn buổi tối.','Chatbot làm sẵn chỉ 1–3 triệu mỗi tháng, nên khó bán giá cao.','Chỉ khi cần nối với kho, đơn'],
+['Làm báo giá, lệnh sản xuất','Chủ hoặc một người giỏi phải tự tính.','Phần mềm theo ngành bắt đầu từ 2 triệu mỗi năm.','Chỉ khi cách tính rất riêng']];
 const TOOL=[
 ['Trợ lý AI của bạn',[
  ['Đọc được Sheet thử nghiệm','Mỗi tuần tự tính giờ, chi, thu và nói nên giữ hay bỏ.','mọi cách','Nên có ngay'],
  ['Nối mail và lịch','Soạn thư chào, nhắc gọi lại, đặt hẹn. Bạn bấm gửi.','bán cho công ty','Nên có ngay'],
- ['Một bộ hướng dẫn soạn đề xuất','Cho thông tin khách, ra báo giá và bài dạy nháp theo đúng mẫu của bạn.','dạy, e-learning','Khi có khách đầu tiên'],
+ ['Một bộ hướng dẫn soạn đề xuất','Cho thông tin khách, ra bảng tính tiết kiệm và báo giá nháp theo đúng mẫu của bạn.','giải pháp, e-learning','Khi có khách đầu tiên'],
  ['Việc chạy theo lịch','Nhắc tổng kết thử nghiệm mỗi Chủ nhật, báo thử nghiệm sắp hết hạn.','mọi cách','Khi có 2 thử nghiệm trở lên']]],
 ['Công cụ ngoài',[
  ['Micro cài áo','Người xem bỏ qua hình kém, không bỏ qua tiếng kém.','YouTube, khóa quay sẵn','Khi bắt đầu quay'],
  ['Giọng đọc tiếng Việt','Lồng tiếng bài giảng, video đào tạo.','e-learning, video theo đơn','Khi có đơn đầu tiên'],
- ['Zalo OA gói Tăng trưởng','2,5 triệu mỗi năm, có chatbot và API (giá 06/2026).','tự động hóa','Khi có khách đặt cọc'],
+ ['Zalo OA gói Tăng trưởng','2,5 triệu mỗi năm, có chatbot và API (giá 06/2026).','giải pháp nhận đơn','Khi có khách đặt cọc'],
  ['Tên miền và chỗ đặt web','Khoảng 800.000đ và 1,2 triệu mỗi năm (GoUp).','lớp, khóa, web app','Sau khi có 10 người mua'],
  ['Nơi nhận tiền tự động','Mã QR có nội dung chuyển khoản, tự mở quyền học.','khóa, mẫu, cộng đồng','Khi bán trên 20 lượt mỗi tháng']]],
 ['Chưa nên chi',[
@@ -163,4 +189,4 @@ const FACT=[
 ['50,9%','sản phẩm web nhỏ không có đồng nào trong 30 ngày gần nhất','mrr'],
 ['18 tháng','tuổi giữa của sản phẩm web vượt 5.000 USD mỗi tháng','mrr'],
 ['17,6 tỷ','là số tiền phải gửi tiết kiệm ở mức 6,8% để có 100 triệu mỗi tháng','bank']];
-if(typeof module!=='undefined')module.exports={M,S,MIX,NHOM,BC};
+if(typeof module!=='undefined')module.exports={M,S,MIX,NHOM,BC,CA,VIEC};
