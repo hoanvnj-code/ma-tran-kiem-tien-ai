@@ -15,5 +15,7 @@ function score(m,p){
 const mixSum=u=>{let t=0,h=0,p=0;for(const k in u){const m=M.find(x=>x.id===k),n=u[k]||0;if(!m)continue;t+=n*m.don[1];h+=n*m.don[2];p+=n*m.don[1]*(m.tdm??m.td)/100}return {t,h,p}};
 /* Bài toán 10 đồng: ng người, lg triệu/người, cat % việc AI làm thay, th số tháng tiết kiệm lấy làm giá, phi % tiết kiệm thu hằng tháng */
 const calc=c=>{const t=c.ng*c.lg,b=t*c.cat/100,gia=b*c.th,phi=b*c.phi/100,giu=b-phi;return {t,b,gia,phi,giu,con:10*(t-b+phi)/t,hv:giu>0?gia/giu:Infinity,nam:gia+phi*12}};
+/* Freelance: gia USD/việc, tr % thư trúng, tc USD/thư, g giờ làm mỗi việc, n việc/tháng, cu triệu công cụ trả thêm/tháng. Phí sàn 10%, 10 phút mỗi thư, 1 USD = 26.000đ */
+const fcalc=c=>{const t=100/c.tr,U=.026,dt=c.n*c.gia*U,cp=c.n*t*c.tc*U,ps=dt*.1,bo=cp+ps+c.cu,lai=dt-bo,h=c.n*(t/6+c.g);return {thu:c.n*t,dt,cp,ps,bo,lai,h,gio:lai/h*1000,lan:dt/bo,viec:(dt-cp-ps)/c.n}};
 const expSum=x=>{const g=k=>x.log.reduce((a,l)=>a+(+l[k]||0),0),h=g('gio'),c=g('chi'),i=g('thu');return {h,c,i,lai:i-c,moi:h?(i-c)/h*1000:null}};
-if(typeof module!=='undefined')Object.assign(module.exports,{mid,need,perHour,score,mixSum,calc,expSum});
+if(typeof module!=='undefined')Object.assign(module.exports,{mid,need,perHour,score,mixSum,calc,fcalc,expSum});

@@ -1,14 +1,14 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY='ma-tran-kiem-tien.v1',P0={uu:30,von:10,thang:6,day:false,khach:false,code:true,ngai:false},C0={ng:2,lg:9.5,cat:60,th:3,phi:25};
+const KEY='ma-tran-kiem-tien.v1',P0={uu:30,von:10,thang:6,day:false,khach:false,code:true,ngai:false},C0={ng:2,lg:9.5,cat:60,th:3,phi:25},F0={gia:150,tr:5,tc:2.4,g:3,n:2,cu:0};
 const nf=(n,d=0)=>Number(n).toLocaleString('vi-VN',{maximumFractionDigits:d}),rg=(a,u='')=>(a[0]===a[1]?nf(a[0],1):nf(a[0],1)+'–'+nf(a[1],1))+u;
 const day=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,dv=s=>s.split('-').reverse().slice(0,2).map(Number).join('/');
 const plus=(s,n)=>{const[y,m,d]=s.split('-').map(Number);return day(new Date(y,m-1,d+n))},uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
-let D={p:{...P0},u:{...MIX[0].u},gt:10,x:[],c:{...C0}},ok=true;
-try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)D={...D,...o,p:{...P0,...o.p},c:{...C0,...o.c}}}catch(e){}
+let D={p:{...P0},u:{...MIX[0].u},gt:10,x:[],c:{...C0},f:{...F0}},ok=true;
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)D={...D,...o,p:{...P0,...o.p},c:{...C0,...o.c},f:{...F0,...o.f}}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D));ok=true}catch(e){ok=false}};
 const gm=id=>M.find(m=>m.id===id);
-let tab='matran',sort='hop',fil='',open=null,tmr,ask='';
-const TAB=[['matran','Ma trận'],['catphi','Cắt chi phí'],['duong','100 triệu'],['thu','Thử nghiệm'],['dautu','Đầu tư']];
+const SO=M.filter(m=>!m.an).length;let tab='matran',sort='hop',fil='',open=null,tmr,ask='';
+const TAB=[['matran','Ma trận'],['catphi','Cắt chi phí'],['free','Freelance'],['duong','100 triệu'],['thu','Thử nghiệm'],['dautu','Đầu tư']];
 const src=(k,t)=>`<a href="${S[k][1]}" target="_blank" rel="noopener noreferrer">${t||E(S[k][0])}</a>`;
 
 /* ---------- Ma trận ---------- */
@@ -38,10 +38,10 @@ function rows(){return ranked().map((m,i)=>{const d=need(m);return `<tr data-k="
  <td data-l="Để giữ 100 triệu">${nf(d.h)} <small>giờ/tháng</small></td></tr>`}).join('')}
 function vMatran(){const p=D.p;return `
 <section class="band sky"><div class="wr hero"><div><h1>Chưa cách nào vừa có tiền ngay, vừa tự chạy</h1>
- <p class="big">22 cách kiếm tiền có dùng AI, so theo cùng 10 giờ mỗi tuần. Cách mau có tiền thì phải tự tay làm. Cách tự chạy thì đa số người làm chỉ thu vài triệu mỗi tháng.</p>
+ <p class="big">${SO} cách kiếm tiền có dùng AI, so theo cùng 10 giờ mỗi tuần. Cách mau có tiền thì phải tự tay làm. Cách tự chạy thì đa số người làm chỉ thu vài triệu mỗi tháng.</p>
  <p class="big"><b>100 triệu thụ động ngay năm đầu: khó xảy ra.</b> Con đường thực tế là cắt chi phí cho một doanh nghiệp, lấy phí tháng, rồi bán lại giải pháp đó cho nơi cùng ngành.</p>
  <p><button class="bt" data-k="tab" data-id="catphi">Tính thử cho một khách</button></p></div>
- <figure><figcaption><b>Thu mỗi tháng quanh tháng 12 (triệu đồng)</b><span class="lg">${Object.entries(NHOM).map(([k,t])=>`<span><i class="dt g-${k}"></i>${t}</span>`).join('')}</span></figcaption><svg id="sc" role="group" aria-label="Biểu đồ thu nhập và mức tự chạy của 22 cách"></svg></figure></div></section>
+ <figure><figcaption><b>Thu mỗi tháng quanh tháng 12 (triệu đồng)</b><span class="lg">${Object.entries(NHOM).map(([k,t])=>`<span><i class="dt g-${k}"></i>${t}</span>`).join('')}</span></figcaption><svg id="sc" role="group" aria-label="Biểu đồ thu nhập và mức tự chạy của ${SO} cách"></svg></figure></div></section>
 <section class="band facts"><div class="wr f4">${FACT.map(f=>`<div><b>${f[0]}</b><p>${f[1]} ${src(f[2],'Nguồn')}</p></div>`).join('')}</div></section>
 <section class="band"><div class="wr"><h2>Cách nào hợp với bạn?</h2>
  <div class="ct"><label>Bạn cần gì hơn? <input type="range" id="uu" min="0" max="100" step="10" value="${p.uu}" data-p="uu"><span class="ends"><span>Mau có tiền</span><span>Tự chạy</span></span></label>
@@ -109,6 +109,17 @@ function vThu(){const top=ranked().slice(0,3),today=day(),mx=Math.max(1,...D.x.m
  <p class="bk"><button class="tx" data-k="bak">Tải bản sao lưu</button> <label class="tx">Nạp bản sao lưu<input type="file" id="bin" accept=".json" hidden></label></p></div></section>`}
 const plan=m=>{const t=m.thu30;return `<p class="sm">${t[0]} ngày, khoảng ${t[1]} giờ, chi tối đa ${nf(t[2],1)} triệu</p><p><b>Làm:</b> ${E(t[3])}</p><p><b>Tiếp tục khi:</b> ${E(t[4])}</p><p><b>Dừng khi:</b> ${E(t[5])}</p>`};
 
+function fq(){const k=fcalc(D.f),am=k.lai<=0,v=am?['Đang lỗ','Giá việc không đủ trả phí gửi thư chào và công cụ.']:k.gio<80?['Chưa đáng công',`Mỗi giờ chỉ còn ${nf(k.gio)} nghìn.`]:['Có lãi',`Mỗi giờ của bạn còn ${nf(Math.round(k.gio))} nghìn. ${D.f.cu?`Công cụ trả thêm hoàn lại sau ${nf(Math.ceil(D.f.cu/Math.max(.001,k.viec)))} việc.`:`Nếu muốn trả thêm công cụ, mỗi việc trúng gánh được tối đa ${nf(k.viec,1)} triệu.`}`];
+ return `<p class="dong">Bỏ 1 đồng, thu <b>${nf(k.lan,1)}</b> đồng</p>
+ <div class="k3 sl"><div><b>${nf(k.dt,1)}</b><p>triệu khách trả mỗi tháng</p></div><div><b>${nf(k.bo,1)}</b><p>triệu chi ra: thư chào ${nf(k.cp,1)}, phí sàn ${nf(k.ps,1)}${D.f.cu?`, công cụ ${nf(D.f.cu,1)}`:''}</p></div><div class="${am?'bad':''}"><b>${nf(k.lai,1)}</b><p>triệu còn lại</p></div></div>
+ <p>Cần gửi khoảng <b>${nf(Math.round(k.thu))} thư chào</b> và làm <b>${nf(Math.round(k.h))} giờ</b> mỗi tháng.</p><p class="vd"><b>${v[0]}.</b> ${v[1]}</p>`}
+const FR=[['gia','Giá một việc',25,1000,25,v=>nf(v)+' USD'],['tr','Tỷ lệ thư chào trúng',1,20,1,v=>v+'%'],['tc','Phí gửi mỗi thư',0,6,.3,v=>nf(v,1)+' USD'],['g','Giờ kiểm tra, trao đổi mỗi việc',1,20,1,v=>v+' giờ'],['n','Số việc trúng mỗi tháng',1,20,1,v=>v+' việc'],['cu','Công cụ trả thêm mỗi tháng',0,6,.1,v=>nf(v,1)+' triệu']];
+function vFree(){return `<section class="band sky"><div class="wr"><h1>Nhận việc freelance: bỏ 1 đồng thu mấy đồng?</h1><p class="big">AI soạn thư chào và làm sản phẩm. Bạn gửi thư, kiểm tra và nói chuyện với khách. Khoản tốn nhất là những thư không trúng.</p>
+ <div class="pn cal"><div>${FR.map(r=>`<label>${r[1]} <b id="of-${r[0]}">${r[5](D.f[r[0]])}</b><input type="range" id="f-${r[0]}" data-fr="${r[0]}" min="${r[2]}" max="${r[3]}" step="${r[4]}" value="${D.f[r[0]]}"></label>`).join('')}</div><div id="fq" aria-live="polite">${fq()}</div></div>
+ <p class="sm2">Mức giữa 150 USD (${src('upwa','Upwatcher')}), 3–7% thư trúng (${src('giga','GigRadar')}), khoảng 2,4 USD mỗi thư (${src('conn','SnipeWork')}). Phí sàn tính 10%, mỗi thư 10 phút, giờ kiểm tra là ước tính.</p></div></section>
+ <section class="band"><div class="wr"><h2>Loại việc nào đáng nhận</h2><div class="tl">${JOB.map(j=>`<div><div><b>${j[0]}</b><p>${j[1]}</p></div><div class="sm">${j[2].map(k=>src(k)).join(', ')}</div><b class="wn">${j[3]}</b></div>`).join('')}</div>
+ <h2>Ba điều cần biết trước</h2><ol class="ch3"><li><b>AI chưa làm trọn được</b><p>AI mạnh nhất đạt 52,9% trong 240 việc thật, khi đề bài rõ và không cần họp với khách (${src('rli','BenchLeader')}). Phần còn lại cần người sửa.</p></li><li><b>Đừng cho AI tự bấm trên Upwork</b><p>Upwork cấm công cụ tự động chưa được duyệt, có thể khóa tài khoản (${src('upbot','quy định')}). Bạn chép tin việc cho AI, rồi tự gửi thư.</p></li><li><b>Việc bắt đóng tiền trước là lừa đảo</b><p>Khách thật không bắt đặt cọc, nạp tiền hay mua gói để nhận việc. Chỉ làm khi sàn đã giữ tiền của khách.</p></li></ol>
+ <p><button class="bt" data-k="open" data-id="freelance">Xem cách thử trong 30 ngày</button></p></div></section>`}
 function vDauTu(){return `<section class="band sky"><div class="wr"><h1>Chỉ mua khi đã có lý do</h1><p class="big">Phần lớn cách đáng thử trước chỉ cần dưới 5 triệu. Thứ tốn nhất là giờ của bạn.</p></div></section>
  <section class="band"><div class="wr">${TOOL.map(g=>`<h2>${g[0]}</h2><div class="tl">${g[1].map(r=>`<div><div><b>${r[0]}</b><p>${r[1]}</p></div><div class="sm">${r[2]?'Dùng cho: '+r[2]:''}</div><b class="wn">${r[3]}</b></div>`).join('')}</div>`).join('')}
  <h2>Luật cần để ý</h2><ul><li><b>Nội dung AI:</b> video mô phỏng người thật hoặc dựng lại sự kiện có thật phải gắn nhãn, từ 01/05/2026 (${src('nhan','Luật Long Phan')}).</li><li><b>YouTube:</b> video làm hàng loạt theo khuôn không được kiếm tiền (${src('slop','TechCrunch')}).</li><li><b>Đang đi làm:</b> đọc hợp đồng lao động về làm thêm và quyền sở hữu tài liệu trước khi bán.</li></ul>
@@ -125,7 +136,7 @@ function detail(m){const d=need(m),q=score(m,D.p);return `<h2 id="dh"><i class="
  <h3>Nguồn</h3><ul class="nl">${m.ng.map(k=>`<li>${src(k)} <small>${S[k][2]}</small></li>`).join('')}</ul>`}
 
 /* ---------- Khung ---------- */
-function render(top){const V={matran:vMatran,catphi:vCatphi,duong:vDuong,thu:vThu,dautu:vDauTu};$('#app').innerHTML=V[tab]();$$('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.id===tab?'page':'false'));if(tab==='matran')scatter();if(top)scrollTo(0,0)}
+function render(top){const V={matran:vMatran,catphi:vCatphi,free:vFree,duong:vDuong,thu:vThu,dautu:vDauTu};$('#app').innerHTML=V[tab]();$$('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.id===tab?'page':'false'));if(tab==='matran')scatter();if(top)scrollTo(0,0)}
 function go(t){if(!TAB.some(x=>x[0]===t))t='matran';tab=t;ask='';if(location.hash.slice(1)!==t)history.replaceState(null,'','#'+t);render(true)}
 const dlg=$('#dl');function show(id){open=id;$('#db').innerHTML=detail(gm(id));if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
 function toast(t){const e=$('#to');e.textContent=t;e.hidden=false;clearTimeout(tmr);tmr=setTimeout(()=>{e.hidden=true},3500)}
@@ -150,12 +161,13 @@ function keep(){const y=scrollY,a=document.activeElement,i=a?.id,s=a?.dataset?.k
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('g.pt')){e.preventDefault();show(e.target.dataset.id)}});
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset.p){D.p[t.dataset.p]=+t.value;sort='hop';const s=$('#sort');if(s)s.value='hop';save();if(t.id==='von')$('#o-von').textContent=t.value+' triệu';if(t.id==='thang')$('#o-thang').textContent=t.value+' tháng';$('#tb').innerHTML=rows()}
  else if(t.dataset.c){D.c[t.dataset.c]=+t.value;save();$('#o-'+t.dataset.c).textContent=CR.find(r=>r[0]===t.dataset.c)[5](+t.value);$('#kq').innerHTML=kq()}
+ else if(t.dataset.fr){D.f[t.dataset.fr]=+t.value;save();$('#of-'+t.dataset.fr).textContent=FR.find(r=>r[0]===t.dataset.fr)[5](+t.value);$('#fq').innerHTML=fq()}
  else if(t.id==='gt'){D.gt=+t.value;save();keep()}});
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='sort'){sort=t.value;$('#tb').innerHTML=rows()}
  else if(t.dataset.u){D.u[t.dataset.u]=Math.min(1e6,Math.round(num(t.value)));save();keep()}
  else if(t.id==='uadd'&&t.value){D.u[t.value]=1;save();keep()}
  else if(t.dataset.qd){D.x.find(x=>x.id===t.dataset.qd).qd=t.value;save();keep()}
- else if(t.id==='bin'&&t.files[0])t.files[0].text().then(s=>{const o=JSON.parse(s);if(!Array.isArray(o.x)||typeof o.p!=='object')throw 0;const C=n=>num(n);D={p:{...P0},gt:C(o.gt)||10,u:{},x:[],c:{...C0}};for(const k in C0)if(typeof o.c?.[k]==='number')D.c[k]=o.c[k];for(const k in P0)if(typeof o.p[k]===typeof P0[k])D.p[k]=o.p[k];for(const k in o.u||{})if(gm(k))D.u[k]=Math.round(C(o.u[k]));
+ else if(t.id==='bin'&&t.files[0])t.files[0].text().then(s=>{const o=JSON.parse(s);if(!Array.isArray(o.x)||typeof o.p!=='object')throw 0;const C=n=>num(n);D={p:{...P0},gt:C(o.gt)||10,u:{},x:[],c:{...C0}};for(const k in C0)if(typeof o.c?.[k]==='number')D.c[k]=o.c[k];D.f={...F0};for(const k in F0)if(typeof o.f?.[k]==='number')D.f[k]=o.f[k];for(const k in P0)if(typeof o.p[k]===typeof P0[k])D.p[k]=o.p[k];for(const k in o.u||{})if(gm(k))D.u[k]=Math.round(C(o.u[k]));
   D.x=o.x.filter(x=>gm(x.m)&&/^\d{4}-\d\d-\d\d$/.test(x.tu)).map(x=>({id:uid(),m:x.m,tu:x.tu,qd:QD[x.qd]?x.qd:'dang',log:(Array.isArray(x.log)?x.log:[]).filter(l=>/^\d{4}-\d\d-\d\d$/.test(l.d)).map(l=>({d:l.d,gio:C(l.gio),chi:C(l.chi),thu:C(l.thu),ghi:String(l.ghi||'').slice(0,300)}))}));save();render();toast('Đã nạp bản sao lưu')}).catch(()=>toast('File này không đúng bản sao lưu'))});
 document.addEventListener('submit',e=>{const f=e.target;if(!f.dataset.f)return;e.preventDefault();const x=D.x.find(x=>x.id===f.dataset.f),v=n=>f.elements[n].value;if(!num(v('gio'))&&!num(v('chi'))&&!num(v('thu'))&&!v('ghi').trim())return toast('Nhập ít nhất một ô');x.log.unshift({d:v('d'),gio:num(v('gio')),chi:num(v('chi')),thu:num(v('thu')),ghi:v('ghi').trim().slice(0,300)});save();keep();toast('Đã ghi')});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});

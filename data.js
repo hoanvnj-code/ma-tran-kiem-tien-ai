@@ -53,6 +53,18 @@ vinf:['Công Thương, khảo sát 1.509 tổ chức về AI','https://congthuon
 mit:['Fortune dẫn MIT NANDA, AI ở doanh nghiệp','https://finance.yahoo.com/news/mit-report-95-generative-ai-105412686.html','18/08/2025'],
 nhatanh:['Nhật Anh AI, các dịch vụ đang bán','https://nhatanh.ai/','đọc 02/01/2027, không công khai giá'],
 softviet:['Soft Việt, giá phần mềm xưởng in, bao bì','https://softviet.vn/bang-gia-phan-mem-in-an.html','bảng giá 2026'],
+rli:['BenchLeader, 240 việc freelance thật giao cho AI','https://www.benchleader.com/benchmarks/rli','01/01/2027'],
+upwa:['Upwatcher, việc tự động hóa AI trên Upwork','https://www.upwatcher.io/market/ai-automation/','05/2026, 3.324 tin'],
+n8n:['FLConsole, việc n8n trên Upwork','https://flconsole.com/research/n8n-jobs-upwork','11/2026, 379 tin'],
+uphire:['UpHunt, tỷ lệ tuyển trên Upwork','https://uphunt.io/blog/upwork-hourly-vs-fixed-price-jobs-2026','09/2026, 4.583 tin'],
+upwri:['UpHunt, việc viết trên Upwork','https://uphunt.io/blog/did-ai-kill-upwork-writing-jobs-2026-data','07/07/2026'],
+giga:['GigRadar, tỷ lệ trúng của thư chào','https://wf.gigradar.io/blog/win-rate-calculator','12/2026, nơi bán công cụ'],
+conn:['SnipeWork, phí gửi thư chào Upwork','https://snipework.com/blog/upwork-connects-cost-2026','12/04/2026'],
+upbot:['Upwork, quy định về công cụ tự động','https://support.upwork.com/hc/en-us/articles/43342677368467-Use-bots-and-other-automation-properly','đọc 02/01/2027'],
+upde:['Upwex, việc nhập liệu trên Upwork','https://upwex.io/blog/upwork-data-entry-jobs/','26/11/2026'],
+flc:['Freelancer.com, việc dữ liệu đang mở','https://www.vn.freelancer.com/jobs/data-visualization/','đọc 02/01/2027'],
+vlgoi:['vLance, gói Google Sheets','https://www.vlance.vn/goi-dich-vu/lap-trinh-google-apps-script-google-sheets','đọc 02/01/2027'],
+vlfee:['vLance, phí đảm bảo giao dịch','https://www.vlance.vn/page/quy-trinh-thuc-hien-chuc-nang-dam-bao-giao-dich-tren-vlance','đọc 02/01/2027'],
 zalo:['Jason, giá Zalo OA và chatbot','https://jason.vn/kien-thuc/chatbot-zalo-ai','19/11/2026']
 };
 /* von: vốn đầu; dau: số tháng tới đồng đầu tiên; thu: thu mỗi tháng quanh tháng 12 khi làm 10 giờ/tuần;
@@ -82,6 +94,10 @@ const M=[
  vi:'Phần tiền này đã nằm trong cách “Giải pháp AI cắt chi phí một việc”. Tính 3 triệu/tháng, bằng khoảng một phần tư số khách bớt được khi hai người nhập liệu còn làm 40% việc.',
  duoc:'Tiền vào đều mà không phải bán lại từ đầu.',hong:'Khách bỏ khi không còn thấy số tiết kiệm.',len:'Báo cáo một trang mỗi tháng: bớt được bao nhiêu tiền.',
  thu30:[30,10,0,'Gửi khách đầu tiên một trang số trước và sau.','Khách trả phí tháng thứ hai.','Khách tự chạy được mà không cần mình.'],ng:['ocd','mimo','luong']},
+{id:'freelance',t:'Nhận việc freelance, AI làm phần lớn',g:'sm',bc:'b',mo:'Chọn việc đang rao trên Upwork, vLance. AI soạn thư chào và làm sản phẩm, người kiểm tra và nói chuyện với khách.',von:[1,3],dau:[1,3],thu:[1,12],td:0,can:['code'],don:['việc',2.3,6.3],
+ vi:'Nửa việc tới 5 việc mỗi tháng. Một việc tự động hóa ở mức giữa trả 150 USD (Upwatcher). Trừ 15 USD phí sàn và khoảng 48 USD gửi 20 thư chào để trúng 1, còn 87 USD, tức khoảng 2,3 triệu cho hơn 6 giờ.',
+ duoc:'Không cần có khách sẵn. AI mạnh nhất hiện làm đạt 52,9% trong 240 việc freelance thật, khi đề bài viết rõ.',hong:'Gần nửa số việc AI làm chưa đạt, nên phải kiểm kỹ. Rất đông người chào: trung bình chỉ 3–7% thư trúng. Muốn 100 triệu phải trúng 44 việc mỗi tháng.',len:'Khách hài lòng thì chào tiếp giải pháp và phí tháng, không quay lại giành việc lẻ.',
+ thu30:[30,15,1.3,'Chọn đúng một loại việc tự động hóa, làm 2 mẫu. Gửi 20 thư chào cho tin mới đăng, khách đã xác minh, giá từ 150 USD.','Trúng 1 việc từ 150 USD, hoặc 3 khách nhắn lại.','Gửi đủ 20 thư mà không ai nhắn lại: đổi loại việc, hoặc dừng.'],ng:['upwa','n8n','giga','conn','uphire','rli','upbot']},
 {id:'videothue',t:'Làm video AI theo đơn',g:'sm',bc:'b',mo:'Dựng video giới thiệu, hướng dẫn, đào tạo cho công ty.',von:[2,10],dau:[1,2],thu:[3,12],td:0,can:[],don:['video 3–5 phút',3,5],
  vi:'1 tới 4 video mỗi tháng, giá 3 triệu. Giá niêm yết: 3,5 triệu cho video đào tạo 3–5 phút (Dengi), 3–10 triệu (1988 Media).',
  duoc:'Có tiền nhanh, không cần đông người theo dõi.',hong:'34 video mỗi tháng mới tới 100 triệu. Giá đang bị kéo xuống.',len:'Gói tháng cho khách quen.',
@@ -158,6 +174,13 @@ const MIX=[
 {id:'tudong',t:'Gần như tự chạy',d:'Sống bằng phí tháng và sản phẩm số. Rất ít người bán được chừng này.',u:{phithang:20,giaotrinh:10,webapp:100,mau:34}}
 ];
 /* Các ca đã kể số: trước đây tốn 10 đồng thì còn mấy đồng */
+const JOB=[
+['Tự động hóa, nối AI vào công việc','Mức giữa 150 USD mỗi việc, khoảng 680 tin mỗi tuần.',['upwa'],'Nên thử'],
+['Nối phần mềm bằng n8n','Mức giữa 100 USD, nửa số tin nằm trong khoảng 20–475 USD.',['n8n'],'Chỉ nhận từ 150 USD'],
+['Bảng Excel, dashboard','Giá chào trung bình 184–514 USD, nhưng mỗi tin có 79–123 người chào.',['flc'],'Khi đã có mẫu đẹp'],
+['Google Sheets ở Việt Nam','Một gói 5 triệu đang rao mà chưa có đánh giá nào. Cả vLance chỉ có 36 tin đang mở lúc xem. Phí sàn 15%.',['vlgoi','vlfee'],'Ít việc'],
+['Nhập liệu','Khoảng 13 USD mỗi giờ, thuộc nhóm đông người chào nhất.',['upde'],'Bỏ qua'],
+['Viết bài','Số tin giảm 54% từ 01/2025 tới 06/2026, mức giữa 100 USD.',['upwri'],'Bỏ qua']];
 const CA=[
 ['Nhập kho, kho vận 40 người','2 người còn nửa người, chưa tính phí giữ',2.5,'kho'],
 ['Nhận đơn, trả lời khách, shop 25 người','35 triệu còn 10 triệu mỗi tháng, chưa tính phí giữ',2.9,'shop'],
@@ -189,4 +212,4 @@ const FACT=[
 ['50,9%','sản phẩm web nhỏ không có đồng nào trong 30 ngày gần nhất','mrr'],
 ['18 tháng','tuổi giữa của sản phẩm web vượt 5.000 USD mỗi tháng','mrr'],
 ['17,6 tỷ','là số tiền phải gửi tiết kiệm ở mức 6,8% để có 100 triệu mỗi tháng','bank']];
-if(typeof module!=='undefined')module.exports={M,S,MIX,NHOM,BC,CA,VIEC};
+if(typeof module!=='undefined')module.exports={M,S,MIX,NHOM,BC,CA,VIEC,JOB};
