@@ -1,0 +1,145 @@
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='ma-tran-kiem-tien.v1',P0={uu:30,von:10,thang:6,day:false,khach:false,code:false,ngai:false};
+const nf=(n,d=0)=>Number(n).toLocaleString('vi-VN',{maximumFractionDigits:d}),rg=(a,u='')=>(a[0]===a[1]?nf(a[0],1):nf(a[0],1)+'–'+nf(a[1],1))+u;
+const day=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,dv=s=>s.split('-').reverse().slice(0,2).map(Number).join('/');
+const plus=(s,n)=>{const[y,m,d]=s.split('-').map(Number);return day(new Date(y,m-1,d+n))},uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+let D={p:{...P0},u:{...MIX[0].u},gt:10,x:[]},ok=true;
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)D={...D,...o,p:{...P0,...o.p}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D));ok=true}catch(e){ok=false}};
+const gm=id=>M.find(m=>m.id===id);
+let tab='matran',sort='hop',fil='',open=null,tmr,ask='';
+const TAB=[['matran','Ma trận'],['duong','Tới 100 triệu'],['thu','Thử nghiệm'],['dautu','Đầu tư gì']];
+const src=(k,t)=>`<a href="${S[k][1]}" target="_blank" rel="noopener noreferrer">${t||E(S[k][0])}</a>`;
+
+/* ---------- Ma trận ---------- */
+const LAB={phongban:['Dạy AI cho phòng ban',1],thuengoai:['Đào tạo thuê ngoài',1],elearning:['Bài giảng e-learning',1],tudong:['Tự động hóa',1],lop:['Lớp trực tuyến',1],andanh:['Video AI ẩn danh',1],giaotrinh:['Cấp phép giáo trình',0,-12],khoa:['Khóa quay sẵn',0,-12],youtube:['YouTube',0,-12],congdong:['Cộng đồng',0,-12],anh:['Ảnh kho',0,-12]};
+function scatter(){
+  const el=$('#sc');if(!el)return;const w=el.clientWidth||600,n=w<520,h=n?330:400,L=34,R=14,T=16,B=44,X=v=>L+v/80*(w-L-R),Y=v=>T+(1-v/30)*(h-T-B);
+  const skip=n?['lop','andanh','congdong','anh']:[];
+  el.setAttribute('viewBox',`0 0 ${w} ${h}`);el.setAttribute('height',h);
+  el.innerHTML=[0,10,20,30].map(v=>`<line x1="${L}" x2="${w-R}" y1="${Y(v)}" y2="${Y(v)}" class="gr"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${v}</text>`).join('')
+   +[0,25,50,75].map(v=>`<text x="${X(v)}" y="${h-B+20}" text-anchor="middle">${v}%</text>`).join('')
+   +`<text x="${w-R}" y="${h-6}" text-anchor="end" class="ax">Nghỉ một tháng, còn lại bao nhiêu phần tiền →</text>`
+   +`<text x="${w-R}" y="${T+(n?18:20)}" text-anchor="end" class="up">↑ 100 triệu còn cao hơn khung này 3 lần</text>`
+   +[...M].sort((a,b)=>mid(b.thu)-mid(a.thu)).map(m=>{const x=X(m.td),y=Y(mid(m.thu)),l=LAB[m.id];
+     return `<g class="pt g-${m.g} ${fil&&fil!==m.g?'off':''}" data-k="open" data-id="${m.id}" tabindex="0" role="button" aria-label="${E(m.t)}: khoảng ${rg(m.thu)} triệu mỗi tháng, tự chạy ${m.td}%"><circle cx="${x}" cy="${y}" r="17" class="hit"/><circle cx="${x}" cy="${y}" r="7"/>${l&&!skip.includes(m.id)?(l[1]?`<text x="${x+12}" y="${y+5}" class="lb">${l[0]}</text>`:`<text x="${Math.min(x,w-R-52)}" y="${y+l[2]}" text-anchor="middle" class="lb">${l[0]}</text>`):`<text x="${m.td>45?x-12:x+12}" y="${y+5}" text-anchor="${m.td>45?'end':'start'}" class="lb hv">${E(m.t)}</text>`}</g>`}).join('');
+}
+const SORT={hop:['Hợp với bạn',(a,b)=>b.q.s-a.q.s],gio:['Tiền mỗi giờ năm đầu',(a,b)=>perHour(b)-perHour(a)],thu:['Thu mỗi tháng',(a,b)=>mid(b.thu)-mid(a.thu)],dau:['Có tiền sớm',(a,b)=>mid(a.dau)-mid(b.dau)],von:['Ít vốn',(a,b)=>mid(a.von)-mid(b.von)],td:['Tự chạy nhiều',(a,b)=>b.td-a.td],h:['Ít giờ để giữ 100 triệu',(a,b)=>need(a).h-need(b).h]};
+const ranked=()=>M.filter(m=>!fil||m.g===fil).map(m=>({...m,q:score(m,D.p)})).sort((a,b)=>SORT[sort][1](a,b)||b.q.s-a.q.s);
+const chip=(k,t,on,a='')=>`<button class="ch" data-k="${k}" aria-pressed="${!!on}" ${a}>${t}</button>`;
+function rows(){return ranked().map((m,i)=>{const d=need(m);return `<tr data-k="open" data-id="${m.id}">
+ <td class="nm"><button class="ln"><i class="dt g-${m.g}"></i>${E(m.t)}</button><small>${BC[m.bc][0]}</small></td>
+ <td data-l="Hợp với bạn"><b class="sc ${i<3&&sort==='hop'?'top':''}">${m.q.s}</b></td>
+ <td data-l="Vốn đầu">${rg(m.von)} <small>triệu</small></td>
+ <td data-l="Đồng đầu tiên">${rg(m.dau)} <small>tháng</small></td>
+ <td data-l="Thu mỗi tháng"><div class="rb"><span><i class="g-${m.g}" style="left:${m.thu[0]/40*100}%;width:${Math.max(2,(m.thu[1]-m.thu[0])/40*100)}%"></i></span><b>${rg(m.thu)} <small>triệu</small></b></div></td>
+ <td data-l="Mỗi giờ năm đầu">${nf(Math.round(perHour(m)))} <small>nghìn</small></td>
+ <td data-l="Tự chạy">${m.td}%</td>
+ <td data-l="Để giữ 100 triệu">${nf(d.h)} <small>giờ/tháng</small></td></tr>`}).join('')}
+function vMatran(){const p=D.p;return `
+<section class="band sky"><div class="wr hero"><div><h1>Chưa cách nào vừa có tiền ngay, vừa tự chạy</h1>
+ <p class="big">22 cách kiếm tiền có dùng AI, so theo cùng 10 giờ mỗi tuần. Cách mau có tiền thì phải tự tay làm. Cách tự chạy thì đa số người làm chỉ thu vài triệu mỗi tháng.</p>
+ <p class="big"><b>100 triệu thụ động ngay năm đầu: khó xảy ra.</b> Con đường thực tế là bán nghề trước, rồi biến bài đã bán thành sản phẩm.</p>
+ <p><button class="bt" data-k="tab" data-id="duong">Xem đường tới 100 triệu</button></p></div>
+ <figure><figcaption><b>Thu mỗi tháng quanh tháng 12 (triệu đồng)</b><span class="lg">${Object.entries(NHOM).map(([k,t])=>`<span><i class="dt g-${k}"></i>${t}</span>`).join('')}</span></figcaption><svg id="sc" role="group" aria-label="Biểu đồ thu nhập và mức tự chạy của 22 cách"></svg></figure></div></section>
+<section class="band facts"><div class="wr f4">${FACT.map(f=>`<div><b>${f[0]}</b><p>${f[1]} ${src(f[2],'Nguồn')}</p></div>`).join('')}</div></section>
+<section class="band"><div class="wr"><h2>Cách nào hợp với bạn?</h2>
+ <div class="ct"><label>Bạn cần gì hơn? <input type="range" id="uu" min="0" max="100" step="10" value="${p.uu}" data-p="uu"><span class="ends"><span>Mau có tiền</span><span>Tự chạy</span></span></label>
+ <label>Vốn bỏ ra được <b id="o-von">${p.von} triệu</b><input type="range" id="von" min="0" max="50" step="1" value="${p.von}" data-p="von"></label>
+ <label>Cần có tiền trong <b id="o-thang">${p.thang} tháng</b><input type="range" id="thang" min="1" max="18" step="1" value="${p.thang}" data-p="thang"></label>
+ <div class="chs" role="group" aria-label="Điều bạn đang có">${[['day','Có nghề để dạy, tư vấn'],['khach','Từng có khách công ty'],['code','Hiểu kỹ thuật'],['ngai','Ngại lên hình, đứng lớp']].map(([k,t])=>chip('tog',t,p[k],`data-id="${k}"`)).join('')}</div></div>
+ <div class="tb"><div class="chs" role="group" aria-label="Lọc nhóm">${chip('fil','Tất cả',!fil,'data-id=""')}${Object.entries(NHOM).map(([k,t])=>chip('fil',t,fil===k,`data-id="${k}"`)).join('')}</div><label class="so">Xếp theo <select id="sort">${Object.entries(SORT).map(([k,v])=>`<option value="${k}" ${k===sort?'selected':''}>${v[0]}</option>`).join('')}</select></label></div>
+ <div class="tw"><table><thead><tr><th>Cách</th><th>Hợp với bạn</th><th>Vốn đầu</th><th>Đồng đầu tiên</th><th>Thu mỗi tháng</th><th>Mỗi giờ năm đầu</th><th>Tự chạy</th><th>Để giữ 100 triệu</th></tr></thead><tbody id="tb">${rows()}</tbody></table></div>
+ <details><summary>Các con số này tính thế nào</summary><ul>
+ <li><b>Thu mỗi tháng:</b> ước tính quanh tháng thứ 12, khi làm 10 giờ mỗi tuần, chưa trừ chi phí và thuế. Bấm vào từng cách để xem phép tính và nguồn.</li>
+ <li><b>Ba mức tin cậy:</b> ${Object.values(BC).map(b=>`<b>${b[0]}</b> (${b[1].toLowerCase()})`).join(', ')}.</li>
+ <li><b>Mỗi giờ năm đầu:</b> giả định tiền tăng đều từ tháng có đồng đầu tiên tới tháng 12, chia cho 520 giờ.</li>
+ <li><b>Tự chạy:</b> nghỉ hẳn một tháng thì còn khoảng bao nhiêu phần tiền. Đây là ước tính, chưa có nghiên cứu nào đo.</li>
+ <li><b>Hợp với bạn:</b> app chấm từ lựa chọn của bạn: thu nhập, tốc độ, mức tự chạy, rồi cộng hoặc trừ theo nghề, khách, vốn.</li>
+ <li><b>Thuế:</b> từ 01/01/2027, cá nhân kinh doanh có doanh thu từ 1 tỷ mỗi năm trở xuống không phải nộp thuế thu nhập cá nhân (${src('tax1','VnEconomy')}). 100 triệu mỗi tháng là 1,2 tỷ mỗi năm, tức là vượt ngưỡng. Người làm dịch vụ đã đăng ký kinh doanh chịu 5% thuế giá trị gia tăng và 2% thuế thu nhập (${src('tax2','CafeF')}). Hãy hỏi kế toán trước khi đăng ký.</li>
+ <li><b>Tỷ giá:</b> 1 USD tính 26.000 đồng. Số liệu đọc ngày ${NGAY}.</li></ul></details></div></section>`}
+
+/* ---------- Đường tới 100 triệu ---------- */
+function vDuong(){const a=mixSum(D.u),co=D.gt*4.33,hh=Math.round(a.h),thieu=hh>co+.5,act=MIX.find(x=>{const k=Object.keys(x.u),u=Object.keys(D.u).filter(i=>D.u[i]);return k.length===u.length&&k.every(i=>D.u[i]===x.u[i])});
+ return `<section class="band sky"><div class="wr"><h1>Ghép nguồn thu tới 100 triệu</h1><p class="big">Đổi số lượng từng nguồn để thấy cần bán bao nhiêu và mất bao nhiêu giờ.</p>
+ <div class="chs">${MIX.map(x=>chip('mix',x.t,act===x,`data-id="${x.id}"`)).join('')}</div>
+ <div class="pn"><div class="k3"><div><b class="nu">${nf(a.t,1)}</b><p>triệu mỗi tháng${a.t>=99.5?'':`, còn thiếu ${nf(100-a.t,1)}`}</p></div><div class="${thieu?'bad':''}"><b class="nu">${nf(hh)}</b><p>giờ mỗi tháng${thieu?`, nhiều hơn quỹ giờ ${nf(hh-co)} giờ`:', vừa quỹ giờ của bạn'}</p></div><div><b class="nu">${nf(a.p,1)}</b><p>triệu vẫn vào nếu nghỉ một tháng</p></div></div>
+ <div class="st" role="img" aria-label="${nf(a.t,1)} trên 100 triệu">${Object.keys(D.u).filter(k=>D.u[k]).sort((x,y)=>D.u[y]*gm(y).don[1]-D.u[x]*gm(x).don[1]).map(k=>{const m=gm(k),v=D.u[k]*m.don[1];return `<i class="g-${m.g}" title="${E(m.t)}: ${nf(v,1)} triệu" style="width:${v/Math.max(100,a.t)*100}%"></i>`}).join('')}</div>
+ <p class="ends"><span>0</span><span>${nf(Math.max(100,a.t))} triệu</span></p>
+ <label class="gt">Quỹ giờ của bạn: <b>${D.gt} giờ mỗi tuần</b><input type="range" id="gt" min="3" max="50" value="${D.gt}"></label></div></div></section>
+ <section class="band"><div class="wr"><h2>${act?E(act.d):'Tổ hợp của bạn'}</h2><div class="ml">${M.filter(m=>D.u[m.id]!=null).map(m=>{const n=D.u[m.id];return `<div class="mr"><div><button class="ln" data-k="open" data-id="${m.id}"><i class="dt g-${m.g}"></i>${E(m.t)}</button><small>${nf(m.don[1],3)} triệu mỗi ${E(m.don[0].replace(' mỗi tháng',''))}, khoảng ${nf(m.don[2],2)} giờ</small></div><div class="sp"><button data-k="un" data-id="${m.id}" data-n="-1" aria-label="Bớt ${E(m.t)}">−</button><input inputmode="numeric" id="u-${m.id}" data-u="${m.id}" value="${n}" aria-label="Số ${E(m.don[0])}"><button data-k="un" data-id="${m.id}" data-n="1" aria-label="Thêm ${E(m.t)}">+</button></div><b class="mo">${nf(n*m.don[1],1)} triệu</b><button class="tx" data-k="urm" data-id="${m.id}">Bỏ</button></div>`}).join('')||'<p>Chưa có nguồn nào. Chọn một nguồn bên dưới.</p>'}</div>
+ <label class="so">Thêm nguồn <select id="uadd"><option value="">Chọn cách</option>${M.filter(m=>D.u[m.id]==null).map(m=>`<option value="${m.id}">${E(m.t)}</option>`).join('')}</select></label>
+ <h2>Đi theo ba chặng</h2><ol class="ch3"><li><b>Bán nghề</b><p>Dạy, làm bài giảng, làm theo đơn. Mục tiêu đầu tiên là một khách trả tiền, chưa phải 100 triệu.</p></li><li><b>Dùng lại bài đã bán</b><p>Bài nào dạy tới lần thứ ba thì đóng thành giáo trình, khóa quay sẵn, bộ mẫu.</p></li><li><b>Để kênh kéo khách</b><p>Video kể lại việc thật, dẫn người xem về lớp và giáo trình. Tiền quảng cáo chỉ là phần thêm.</p></li></ol></div></section>`}
+
+/* ---------- Thử nghiệm ---------- */
+const QD={dang:'Đang thử',giu:'Giữ',doi:'Đổi cách',bo:'Bỏ'};
+function vThu(){const top=ranked().slice(0,3),today=day(),mx=Math.max(1,...D.x.map(x=>Math.abs(expSum(x).moi||0)));
+ return `<section class="band sky"><div class="wr"><h1>Thử từng cách, có mức dừng từ đầu</h1><p class="big">Mỗi lần thử có số giờ, số tiền và kết quả cần đạt. Hết hạn thì nhìn số mà quyết.</p><p class="pv">Những gì bạn ghi ở đây chỉ nằm trong trình duyệt này. Người khác mở link không thấy, máy khác và điện thoại cũng không thấy.</p>${ok?'':'<p class="pv"><b>Trình duyệt này không cho lưu. Hãy mở bằng cửa sổ thường.</b></p>'}</div></section>
+ <section class="band"><div class="wr">
+ ${D.x.length?`${D.x.filter(x=>expSum(x).h).length>1?`<h2>Còn lại sau chi phí, tính trên mỗi giờ</h2><div class="cmp">${D.x.filter(x=>expSum(x).h).sort((a,b)=>expSum(b).moi-expSum(a).moi).map(x=>{const s=expSum(x);return `<div><span>${E(gm(x.m)?.t||'')}</span><div><i class="${s.moi<0?'neg':''}" style="width:${Math.max(1,Math.abs(s.moi)/mx*100)}%"></i></div><b>${nf(s.moi)} nghìn</b></div>`}).join('')}</div>`:''}
+ <h2>Đang theo dõi</h2><div class="xs">${D.x.map(x=>{const m=gm(x.m);if(!m)return '';const s=expSum(x),t=m.thu30,end=plus(x.tu,t[0]),over=x.qd==='dang'&&today>end;return `<article class="xc"><div class="xh"><h3><i class="dt g-${m.g}"></i>${E(m.t)}</h3><select data-qd="${x.id}" id="qd-${x.id}" aria-label="Quyết định">${Object.entries(QD).map(([k,v])=>`<option value="${k}" ${x.qd===k?'selected':''}>${v}</option>`).join('')}</select></div>
+ <p class="sm">Từ ${dv(x.tu)} tới ${dv(end)}${over?' <b class="or">Đã hết hạn, đến lúc quyết</b>':''}</p>
+ <div class="k3 sl"><div><b>${nf(s.h,1)}/${t[1]}</b><p>giờ</p></div><div><b>${nf(s.c,2)}/${t[2]}</b><p>triệu đã chi</p></div><div><b>${nf(s.i,2)}</b><p>triệu thu về</p></div></div>
+ <div class="pg"><i style="width:${Math.min(100,s.h/t[1]*100)}%"></i></div>
+ <p><b>Tiếp tục khi:</b> ${E(t[4])}</p><p><b>Dừng khi:</b> ${E(t[5])}</p>
+ <form class="lf" data-f="${x.id}"><input type="date" name="d" id="d-${x.id}" value="${today}" aria-label="Ngày" required><input name="gio" id="g-${x.id}" inputmode="decimal" placeholder="Giờ" aria-label="Số giờ"><input name="chi" id="c-${x.id}" inputmode="decimal" placeholder="Chi (triệu)" aria-label="Chi, triệu đồng"><input name="thu" id="t-${x.id}" inputmode="decimal" placeholder="Thu (triệu)" aria-label="Thu, triệu đồng"><input name="ghi" id="n-${x.id}" placeholder="Kết quả hôm nay" aria-label="Kết quả" class="wd"><button class="bt">Ghi</button></form>
+ ${x.log.length?`<details><summary>${x.log.length} lần ghi</summary>${x.log.map((l,i)=>`<div class="lg1"><span>${dv(l.d)}: ${nf(l.gio,1)} giờ, chi ${nf(l.chi,2)}, thu ${nf(l.thu,2)}${l.ghi?'. '+E(l.ghi):''}</span><button class="tx" data-k="ldel" data-id="${x.id}" data-n="${i}">Xóa</button></div>`).join('')}</details>`:''}
+ <p><button class="tx" data-k="xcopy" data-id="${x.id}">Chép kết quả để gửi Claude</button> <button class="tx" data-k="xdel" data-id="${x.id}">${ask===x.id?'Bấm lần nữa để xóa':'Xóa'}</button></p></article>`}).join('')}</div>`:''}
+ <h2>${D.x.length?'Thử thêm một cách':'Ba cách hợp nhất với lựa chọn của bạn'}</h2><p>Thứ tự lấy từ phần “Cách nào hợp với bạn” ở tab Ma trận.</p>
+ <div class="xs">${(D.x.length?ranked().filter(m=>!D.x.some(x=>x.m===m.id)).slice(0,3):top).map(m=>`<article class="xc"><h3><i class="dt g-${m.g}"></i>${E(m.t)}</h3>${plan(m)}<p><button class="bt" data-k="start" data-id="${m.id}">Bắt đầu thử</button> <button class="tx" data-k="open" data-id="${m.id}">Xem chi tiết</button></p></article>`).join('')}</div>
+ <p class="bk"><button class="tx" data-k="bak">Tải bản sao lưu</button> <label class="tx">Nạp bản sao lưu<input type="file" id="bin" accept=".json" hidden></label></p></div></section>`}
+const plan=m=>{const t=m.thu30;return `<p class="sm">${t[0]} ngày, khoảng ${t[1]} giờ, chi tối đa ${nf(t[2],1)} triệu</p><p><b>Làm:</b> ${E(t[3])}</p><p><b>Tiếp tục khi:</b> ${E(t[4])}</p><p><b>Dừng khi:</b> ${E(t[5])}</p>`};
+
+function vDauTu(){return `<section class="band sky"><div class="wr"><h1>Chỉ mua khi đã có lý do</h1><p class="big">Phần lớn cách đáng thử trước chỉ cần dưới 5 triệu. Thứ tốn nhất là giờ của bạn.</p></div></section>
+ <section class="band"><div class="wr">${TOOL.map(g=>`<h2>${g[0]}</h2><div class="tl">${g[1].map(r=>`<div><div><b>${r[0]}</b><p>${r[1]}</p></div><div class="sm">${r[2]?'Dùng cho: '+r[2]:''}</div><b class="wn">${r[3]}</b></div>`).join('')}</div>`).join('')}
+ <h2>Luật cần để ý</h2><ul><li><b>Nội dung AI:</b> video mô phỏng người thật hoặc dựng lại sự kiện có thật phải gắn nhãn, từ 01/05/2026 (${src('nhan','Luật Long Phan')}).</li><li><b>YouTube:</b> video làm hàng loạt theo khuôn không được kiếm tiền (${src('slop','TechCrunch')}).</li><li><b>Đang đi làm:</b> đọc hợp đồng lao động về làm thêm và quyền sở hữu tài liệu trước khi bán.</li></ul>
+ <h2>Tất cả nguồn</h2><ul class="nl">${Object.keys(S).map(k=>`<li>${src(k)} <small>${S[k][2]}</small></li>`).join('')}</ul></div></section>`}
+
+function detail(m){const d=need(m),q=score(m,D.p);return `<h2 id="dh"><i class="dt g-${m.g}"></i>${E(m.t)}</h2><p>${E(m.mo)}</p>
+ <div class="k3 sl"><div><b>${rg(m.thu)}</b><p>triệu mỗi tháng, quanh tháng 12</p></div><div><b>${rg(m.dau)}</b><p>tháng tới đồng đầu tiên</p></div><div><b>${m.td}%</b><p>còn lại khi nghỉ một tháng</p></div></div>
+ <h3>Muốn 100 triệu mỗi tháng thì cần</h3><p class="need"><b>${m.id==='affiliate'?'6.200 đơn':m.id==='blog'?'3,3 triệu lượt đọc':nf(d.n)+' '+E(m.don[0].replace(' mỗi tháng',''))}</b> mỗi tháng, khoảng <b>${nf(d.h)} giờ</b>. Tính ${nf(m.don[1],3)} triệu mỗi ${E(m.don[0].replace(' mỗi tháng',''))}.</p>
+ <h3>Con số từ đâu</h3><p>${E(m.vi)}</p><p class="sm">${BC[m.bc][0]}. ${BC[m.bc][1]}. Vốn đầu ${rg(m.von)} triệu, giờ cho mỗi đơn vị là ước tính.</p>
+ <h3>Được gì, vướng gì</h3><p><b>Được:</b> ${E(m.duoc)}</p><p><b>Vướng:</b> ${E(m.hong)}</p><p><b>Lớn lên bằng:</b> ${E(m.len)}</p>
+ <h3>Thử nhỏ trước</h3>${plan(m)}
+ <p><button class="bt" data-k="start" data-id="${m.id}">Bắt đầu thử</button> <button class="tx" data-k="uput" data-id="${m.id}">Ghép vào đường tới 100 triệu</button></p>
+ <p class="sm">Hợp với bạn: ${q.s}/100${q.why.length?' ('+q.why.join(', ')+')':''}.</p>
+ <h3>Nguồn</h3><ul class="nl">${m.ng.map(k=>`<li>${src(k)} <small>${S[k][2]}</small></li>`).join('')}</ul>`}
+
+/* ---------- Khung ---------- */
+function render(top){const V={matran:vMatran,duong:vDuong,thu:vThu,dautu:vDauTu};$('#app').innerHTML=V[tab]();$$('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.id===tab?'page':'false'));if(tab==='matran')scatter();if(top)scrollTo(0,0)}
+function go(t){if(!TAB.some(x=>x[0]===t))t='matran';tab=t;ask='';if(location.hash.slice(1)!==t)history.replaceState(null,'','#'+t);render(true)}
+const dlg=$('#dl');function show(id){open=id;$('#db').innerHTML=detail(gm(id));if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+function toast(t){const e=$('#to');e.textContent=t;e.hidden=false;clearTimeout(tmr);tmr=setTimeout(()=>{e.hidden=true},3500)}
+const num=v=>{const n=parseFloat(String(v||'').replace(/\s/g,'').replace(',','.'));return Number.isFinite(n)&&n>=0?n:0};
+const txt=x=>{const m=gm(x.m),s=expSum(x);return `Kết quả thử: ${m.t} (từ ${dv(x.tu)}, ${QD[x.qd].toLowerCase()})\n${nf(s.h,1)} giờ, chi ${nf(s.c,2)} triệu, thu ${nf(s.i,2)} triệu${s.moi!=null?`, còn lại ${nf(s.moi)} nghìn mỗi giờ`:''}\nTiếp tục khi: ${m.thu30[4]}\nDừng khi: ${m.thu30[5]}\n${x.log.map(l=>`- ${dv(l.d)}: ${nf(l.gio,1)} giờ, chi ${nf(l.chi,2)}, thu ${nf(l.thu,2)}${l.ghi?', '+l.ghi:''}`).join('\n')}`};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b||e.target.closest('a'))return;const k=b.dataset.k,id=b.dataset.id,x=D.x.find(x=>x.id===id);
+ if(k==='tab')go(id);else if(k==='open')show(id);else if(k==='close')dlg.close();
+ else if(k==='tog'){D.p[id]=!D.p[id];sort='hop';save();keep()}
+ else if(k==='fil'){fil=id;keep()}
+ else if(k==='mix'){D.u={...MIX.find(m=>m.id===id).u};save();keep()}
+ else if(k==='un'){D.u[id]=Math.max(0,(D.u[id]||0)+ +b.dataset.n);save();keep()}
+ else if(k==='urm'){delete D.u[id];save();keep()}
+ else if(k==='uput'){if(D.u[id]==null)D.u[id]=1;save();dlg.close();go('duong')}
+ else if(k==='start'){if(D.x.some(x=>x.m===id&&x.qd==='dang'))toast('Cách này đang được thử rồi');else{D.x.unshift({id:uid(),m:id,tu:day(),qd:'dang',log:[]});save();toast('Đã thêm vào Thử nghiệm')}if(dlg.open)dlg.close();go('thu')}
+ else if(k==='xdel'){if(ask!==id){ask=id;keep()}else{D.x=D.x.filter(x=>x.id!==id);ask='';save();keep()}}
+ else if(k==='ldel'){x.log.splice(+b.dataset.n,1);save();keep()}
+ else if(k==='xcopy'){const t=txt(x);(navigator.clipboard?.writeText(t)||Promise.reject()).then(()=>toast('Đã chép. Dán vào khung chat với Claude.')).catch(()=>{$('#db').innerHTML=`<h2>Chép đoạn này</h2><textarea rows="12" id="cp" aria-label="Kết quả">${E(t)}</textarea>`;dlg.showModal();$('#cp').select()})}
+ else if(k==='bak'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download=`thu-nghiem-${day()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+});
+/* Vẽ lại mà giữ chỗ đang đứng */
+function keep(){const y=scrollY,a=document.activeElement,i=a?.id,s=a?.dataset?.k?`[data-k="${a.dataset.k}"][data-id="${a.dataset.id??''}"]${a.dataset.n!=null?`[data-n="${a.dataset.n}"]`:''}`:'';render();scrollTo(0,y);(i&&document.getElementById(i)||s&&$('#app '+s))?.focus?.({preventScroll:true})}
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('g.pt')){e.preventDefault();show(e.target.dataset.id)}});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.p){D.p[t.dataset.p]=+t.value;sort='hop';const s=$('#sort');if(s)s.value='hop';save();if(t.id==='von')$('#o-von').textContent=t.value+' triệu';if(t.id==='thang')$('#o-thang').textContent=t.value+' tháng';$('#tb').innerHTML=rows()}
+ else if(t.id==='gt'){D.gt=+t.value;save();keep()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='sort'){sort=t.value;$('#tb').innerHTML=rows()}
+ else if(t.dataset.u){D.u[t.dataset.u]=Math.min(1e6,Math.round(num(t.value)));save();keep()}
+ else if(t.id==='uadd'&&t.value){D.u[t.value]=1;save();keep()}
+ else if(t.dataset.qd){D.x.find(x=>x.id===t.dataset.qd).qd=t.value;save();keep()}
+ else if(t.id==='bin'&&t.files[0])t.files[0].text().then(s=>{const o=JSON.parse(s);if(!Array.isArray(o.x)||typeof o.p!=='object')throw 0;const C=n=>num(n);D={p:{...P0},gt:C(o.gt)||10,u:{},x:[]};for(const k in P0)if(typeof o.p[k]===typeof P0[k])D.p[k]=o.p[k];for(const k in o.u||{})if(gm(k))D.u[k]=Math.round(C(o.u[k]));
+  D.x=o.x.filter(x=>gm(x.m)&&/^\d{4}-\d\d-\d\d$/.test(x.tu)).map(x=>({id:uid(),m:x.m,tu:x.tu,qd:QD[x.qd]?x.qd:'dang',log:(Array.isArray(x.log)?x.log:[]).filter(l=>/^\d{4}-\d\d-\d\d$/.test(l.d)).map(l=>({d:l.d,gio:C(l.gio),chi:C(l.chi),thu:C(l.thu),ghi:String(l.ghi||'').slice(0,300)}))}));save();render();toast('Đã nạp bản sao lưu')}).catch(()=>toast('File này không đúng bản sao lưu'))});
+document.addEventListener('submit',e=>{const f=e.target;if(!f.dataset.f)return;e.preventDefault();const x=D.x.find(x=>x.id===f.dataset.f),v=n=>f.elements[n].value;if(!num(v('gio'))&&!num(v('chi'))&&!num(v('thu'))&&!v('ghi').trim())return toast('Nhập ít nhất một ô');x.log.unshift({d:v('d'),gio:num(v('gio')),chi:num(v('chi')),thu:num(v('thu')),ghi:v('ghi').trim().slice(0,300)});save();keep();toast('Đã ghi')});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==tab)go(h)});
+let lw=0;if('ResizeObserver' in window)new ResizeObserver(()=>{const w=document.body.clientWidth;if(w!==lw){lw=w;if(tab==='matran')scatter()}}).observe(document.body);
+$('nav').innerHTML=TAB.map(([k,t])=>`<button data-k="tab" data-id="${k}">${t}</button>`).join('');
+go(location.hash.slice(1)||'matran');

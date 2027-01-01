@@ -1,0 +1,17 @@
+const mid=a=>(a[0]+a[1])/2;
+const need=m=>{const n=Math.ceil(100/m.don[1]-1e-9);return {n,h:Math.round(100/m.don[1]*m.don[2])}};
+/* Năm đầu: tiền tăng đều từ 0 ở tháng có đồng đầu tiên tới mức thu tháng 12, chia cho 520 giờ (10 giờ x 52 tuần) */
+const perHour=m=>mid(m.thu)*Math.max(0,12-mid(m.dau))/2/520*1000;
+function score(m,p){
+  const pr=p.uu/100,money=Math.min(1,mid(m.thu)/25),speed=1-Math.min(1,mid(m.dau)/12),pas=m.td/75;
+  const wm=.55-.3*pr;let s=wm*money+(.95-wm)*((1-pr)*speed+pr*pas)+.05,why=[];
+  for(const k of['day','khach','code'])if(m.can.includes(k)&&p[k]){s+=k==='khach'?.14:.1;why.push({day:'dùng nghề dạy',khach:'có sẵn người để hỏi',code:'làm được phần kỹ thuật'}[k])}
+  if(m.can.includes('code')&&!p.code){s-=.15;why.push('cần hiểu kỹ thuật')}
+  if(m.can.includes('hinh')&&p.ngai){s-=.2;why.push('phải đứng trước người khác')}
+  if(m.von[0]>p.von){s-=.3;why.push('vượt vốn')}
+  if(m.dau[0]>p.thang){s-=.25;why.push('có tiền chậm hơn bạn cần')}
+  return {s:Math.round(Math.max(0,Math.min(1,s))*100),why};
+}
+const mixSum=u=>{let t=0,h=0,p=0;for(const k in u){const m=M.find(x=>x.id===k),n=u[k]||0;if(!m)continue;t+=n*m.don[1];h+=n*m.don[2];p+=n*m.don[1]*m.td/100}return {t,h,p}};
+const expSum=x=>{const g=k=>x.log.reduce((a,l)=>a+(+l[k]||0),0),h=g('gio'),c=g('chi'),i=g('thu');return {h,c,i,lai:i-c,moi:h?(i-c)/h*1000:null}};
+if(typeof module!=='undefined')Object.assign(module.exports,{mid,need,perHour,score,mixSum,expSum});

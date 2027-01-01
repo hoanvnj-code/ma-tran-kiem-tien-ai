@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-osE2OuzLzkUPWZAwKSdOge7BkQRS8UKqE14GZ3B1Ia4='; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><title>Ma trận kiếm tiền với AI</title>
+<html lang="vi"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SSuCE11jhVlz3i9fIVKmfSHDCR5v7cjJA+7GIxuRgSQ='; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><title>Ma trận kiếm tiền với AI</title>
 <meta name="description" content="So sánh 22 cách kiếm tiền có dùng AI theo vốn, giờ, thu nhập và mức tự chạy, kèm nguồn.">
 <style>@font-face {
   font-family: 'Be Vietnam Pro';
@@ -60,7 +60,7 @@ nav{position:sticky;top:0;z-index:5;background:var(--pn);border-bottom:1px solid
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,48px);align-items:center}
 figure,.pn{margin:0;background:var(--pn);border-radius:14px;padding:18px}figcaption{margin-bottom:8px}.lg{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:13.5px;color:var(--mu);margin-top:4px}
 .dt{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;flex:none}i.g-sm{background:var(--g-sm)}i.g-nd{background:var(--g-nd)}i.g-sp{background:var(--g-sp)}
-#sc{display:block;width:100%;overflow:visible}#sc text{fill:var(--mu);font-size:13px}#sc .ax{font-size:13px}#sc .lb{fill:var(--ink);font-weight:600;paint-order:stroke;stroke:var(--pn);stroke-width:4px;stroke-linejoin:round}.gr{stroke:var(--ln)}.pt{cursor:pointer}.pt circle{stroke:var(--pn);stroke-width:2}.pt .hit{fill:transparent!important;stroke:none}.pt.g-sm circle{fill:var(--g-sm)}.pt.g-nd circle{fill:var(--g-nd)}.pt.g-sp circle{fill:var(--g-sp)}.pt.off{opacity:.18}.pt:hover circle:not(.hit),.pt:focus-visible circle:not(.hit){stroke:var(--ink);stroke-width:3}.pt:focus-visible{outline:none}
+#sc{display:block;width:100%;overflow:visible}#sc text{fill:var(--mu);font-size:13px}#sc .ax{font-size:13px}#sc .lb{fill:var(--ink);font-weight:600;paint-order:stroke;stroke:var(--pn);stroke-width:4px;stroke-linejoin:round}.hv{opacity:0;pointer-events:none}.pt:hover .hv,.pt:focus-visible .hv{opacity:1}#sc .up{fill:var(--or);font-weight:600}.gr{stroke:var(--ln)}.pt{cursor:pointer}.pt circle{stroke:var(--pn);stroke-width:2}.pt .hit{fill:transparent!important;stroke:none}.pt.g-sm circle{fill:var(--g-sm)}.pt.g-nd circle{fill:var(--g-nd)}.pt.g-sp circle{fill:var(--g-sp)}.pt.off{opacity:.18}.pt:hover circle:not(.hit),.pt:focus-visible circle:not(.hit){stroke:var(--ink);stroke-width:3}.pt:focus-visible{outline:none}
 .facts{background:var(--soft)}.f4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}.f4 b{font-weight:800;font-size:34px;line-height:1.1;letter-spacing:-.02em}.f4 p{margin:6px 0 0;font-size:15px}
 .ct{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 36px;margin-bottom:28px}.ct label,.gt{display:block;font-weight:600}.ct .chs{grid-column:1/-1}input[type=range]{display:block;width:100%;height:32px;margin:2px 0 0;accent-color:var(--or)}.ends{display:flex;justify-content:space-between;font-size:13.5px;color:var(--mu);font-weight:400;max-width:none}
 .chs{display:flex;flex-wrap:wrap;gap:8px}.ch{border:1.5px solid var(--ln);background:var(--pn);border-radius:99px;padding:8px 16px;min-height:44px;font-size:15px}.ch[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -82,7 +82,7 @@ dialog{border:0;border-radius:16px;background:var(--pn);color:var(--ink);padding
 #to{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;z-index:9;max-width:calc(100vw - 32px)}[hidden]{display:none!important}
 @media(max-width:1000px){.hero{grid-template-columns:minmax(0,1fr)}.f4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.ct{grid-template-columns:minmax(0,1fr)}.ch3{grid-template-columns:minmax(0,1fr)}.tl>div{grid-template-columns:minmax(0,1fr)}thead{display:none}table,tbody{display:block}tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;padding:16px 0;border-bottom:1px solid var(--ln)}td{display:block;border:0;padding:0;white-space:normal}td::before{content:attr(data-l);display:block;font-size:13.5px;color:var(--mu)}td.nm{grid-column:1/-1;width:auto}td.nm::before{display:none}.nm .ln{font-size:17px}td:nth-child(5){grid-column:1/-1;order:-1}td.nm{order:-2}.rb span{flex:1;width:auto}.mr{grid-template-columns:minmax(0,1fr) auto}.mr>div:first-child{grid-column:1/-1}.mo{text-align:right}.mr .tx{grid-column:1/-1;justify-self:start;padding-top:0}.cmp>div{grid-template-columns:minmax(0,1fr) auto}.cmp>div>div{grid-column:1/-1;order:3}}
-@media(max-width:520px){.lf{grid-template-columns:1fr 1fr}.lf .wd{grid-column:1/-1}.lf .bt{grid-column:1/-1}.k3{gap:10px}.f4 b{font-size:28px}figure{padding:14px 10px}h2{font-size:22px}.k3 p{font-size:13.5px}}
+@media(max-width:520px){.lf{grid-template-columns:1fr 1fr}.lf .wd{grid-column:1/-1}.lf .bt{grid-column:1/-1}.k3{gap:10px}.f4 b{font-size:28px}figure{padding:14px 10px}h2{font-size:22px}nav{padding-inline:6px;justify-content:space-between;gap:0}nav button{padding-inline:8px;font-size:15px}.k3 p{font-size:13.5px}}
 </style></head><body><nav aria-label="Các phần"></nav><main id="app"></main>
 <dialog id="dl" aria-label="Chi tiết"><div class="dh"><button class="tx" data-k="close">Đóng</button></div><div id="db"></div></dialog><div id="to" role="status" hidden></div>
 <script>
@@ -168,7 +168,7 @@ const M=[
  vi:'43 giờ mỗi tháng, khoảng 8 USD/giờ, không phải lúc nào cũng có việc. Nguồn ghi 10–20 USD/giờ nhưng không nói mức cho người ở Việt Nam.',
  duoc:'Không cần vốn, không cần khách.',hong:'Cần 500 giờ mỗi tháng mới đủ 100 triệu, tức là không thể.',len:'Không có đường lên.',
  thu30:[30,15,0,'Đăng ký 2 nền tảng, làm bài kiểm tra.','Từ 150.000đ mỗi giờ, việc đều 2 tuần.','Không được nhận, hoặc dưới 100.000đ mỗi giờ.'],ng:['label']},
-{id:'youtube',t:'YouTube, tiền quảng cáo',g:'nd',bc:'a',mo:'Kênh có người thật hướng dẫn, thu tiền quảng cáo từ lượt xem.',von:[3,15],dau:[9,18],thu:[0,4],td:40,can:['hinh'],don:['triệu lượt xem',15.6,12],
+{id:'youtube',t:'YouTube, tiền quảng cáo',g:'nd',bc:'b',mo:'Kênh có người thật hướng dẫn, thu tiền quảng cáo từ lượt xem.',von:[3,15],dau:[9,18],thu:[0,4],td:40,can:['hinh'],don:['triệu lượt xem',15.6,12],
  vi:'0 tới 250.000 lượt xem mỗi tháng, khoảng 0,6 USD cho 1.000 lượt (giáo dục, TubeMind). Nhiều kênh chưa bật được kiếm tiền trong năm đầu.',
  duoc:'Video cũ vẫn có người xem. Kênh kéo khách cho mọi cách khác.',hong:'Từ 01/02/2027 kênh mới cần 8.000 giờ xem, gấp đôi trước đây. Muốn 100 triệu cần hơn 6 triệu lượt xem mỗi tháng.',len:'Dùng kênh để bán lớp, giáo trình, không sống bằng quảng cáo.',
  thu30:[90,80,3,'12 video cùng một chủ đề, mỗi video một lời mời để lại liên hệ.','Có 50 người để lại liên hệ, hoặc 1 khách đến từ kênh.','Sau 12 video, video nào cũng dưới 300 lượt xem.'],ng:['tube','niche','ypp','creat']},
@@ -229,7 +229,7 @@ const M=[
 const MIX=[
 {id:'nhanh',t:'Mau có tiền nhất',d:'Dạy và làm cho công ty. Nghỉ là hết.',u:{phongban:3,thuengoai:1,elearning:1}},
 {id:'nua',t:'Một phần tự chạy',d:'Giữ vài khách, bán lại bài đã dạy.',u:{phongban:2,thuengoai:1,giaotrinh:12,khoa:20,congdong:25}},
-{id:'tudong',t:'Gần như tự chạy',d:'Chỉ bán sản phẩm số. Xem con số cần bán.',u:{giaotrinh:30,khoa:70,webapp:60,mau:60}}
+{id:'tudong',t:'Gần như tự chạy',d:'Chỉ bán sản phẩm số. Rất ít người bán được chừng này.',u:{giaotrinh:30,khoa:70,webapp:60,mau:60}}
 ];
 const TOOL=[
 ['Trợ lý AI của bạn',[
@@ -258,7 +258,7 @@ const need=m=>{const n=Math.ceil(100/m.don[1]-1e-9);return {n,h:Math.round(100/m
 const perHour=m=>mid(m.thu)*Math.max(0,12-mid(m.dau))/2/520*1000;
 function score(m,p){
   const pr=p.uu/100,money=Math.min(1,mid(m.thu)/25),speed=1-Math.min(1,mid(m.dau)/12),pas=m.td/75;
-  let s=.35*money+.5*((1-pr)*speed+pr*pas)+.1,why=[];
+  const wm=.55-.3*pr;let s=wm*money+(.95-wm)*((1-pr)*speed+pr*pas)+.05,why=[];
   for(const k of['day','khach','code'])if(m.can.includes(k)&&p[k]){s+=k==='khach'?.14:.1;why.push({day:'dùng nghề dạy',khach:'có sẵn người để hỏi',code:'làm được phần kỹ thuật'}[k])}
   if(m.can.includes('code')&&!p.code){s-=.15;why.push('cần hiểu kỹ thuật')}
   if(m.can.includes('hinh')&&p.ngai){s-=.2;why.push('phải đứng trước người khác')}
@@ -278,7 +278,7 @@ try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)D={...D,...o,p:{.
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D));ok=true}catch(e){ok=false}};
 const gm=id=>M.find(m=>m.id===id);
 let tab='matran',sort='hop',fil='',open=null,tmr,ask='';
-const TAB=[['matran','Ma trận'],['duong','Đường tới 100 triệu'],['thu','Thử nghiệm'],['dautu','Cần đầu tư gì']];
+const TAB=[['matran','Ma trận'],['duong','Tới 100 triệu'],['thu','Thử nghiệm'],['dautu','Đầu tư gì']];
 const src=(k,t)=>`<a href="${S[k][1]}" target="_blank" rel="noopener noreferrer">${t||E(S[k][0])}</a>`;
 
 /* ---------- Ma trận ---------- */
@@ -290,8 +290,9 @@ function scatter(){
   el.innerHTML=[0,10,20,30].map(v=>`<line x1="${L}" x2="${w-R}" y1="${Y(v)}" y2="${Y(v)}" class="gr"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${v}</text>`).join('')
    +[0,25,50,75].map(v=>`<text x="${X(v)}" y="${h-B+20}" text-anchor="middle">${v}%</text>`).join('')
    +`<text x="${w-R}" y="${h-6}" text-anchor="end" class="ax">Nghỉ một tháng, còn lại bao nhiêu phần tiền →</text>`
+   +`<text x="${w-R}" y="${T+(n?18:20)}" text-anchor="end" class="up">↑ 100 triệu còn cao hơn khung này 3 lần</text>`
    +[...M].sort((a,b)=>mid(b.thu)-mid(a.thu)).map(m=>{const x=X(m.td),y=Y(mid(m.thu)),l=LAB[m.id];
-     return `<g class="pt g-${m.g} ${fil&&fil!==m.g?'off':''}" data-k="open" data-id="${m.id}" tabindex="0" role="button" aria-label="${E(m.t)}: khoảng ${rg(m.thu)} triệu mỗi tháng, tự chạy ${m.td}%"><circle cx="${x}" cy="${y}" r="17" class="hit"/><circle cx="${x}" cy="${y}" r="7"/>${l&&!skip.includes(m.id)?(l[1]?`<text x="${x+12}" y="${y+5}" class="lb">${l[0]}</text>`:`<text x="${Math.min(x,w-R-52)}" y="${y+l[2]}" text-anchor="middle" class="lb">${l[0]}</text>`):''}</g>`}).join('');
+     return `<g class="pt g-${m.g} ${fil&&fil!==m.g?'off':''}" data-k="open" data-id="${m.id}" tabindex="0" role="button" aria-label="${E(m.t)}: khoảng ${rg(m.thu)} triệu mỗi tháng, tự chạy ${m.td}%"><circle cx="${x}" cy="${y}" r="17" class="hit"/><circle cx="${x}" cy="${y}" r="7"/>${l&&!skip.includes(m.id)?(l[1]?`<text x="${x+12}" y="${y+5}" class="lb">${l[0]}</text>`:`<text x="${Math.min(x,w-R-52)}" y="${y+l[2]}" text-anchor="middle" class="lb">${l[0]}</text>`):`<text x="${m.td>45?x-12:x+12}" y="${y+5}" text-anchor="${m.td>45?'end':'start'}" class="lb hv">${E(m.t)}</text>`}</g>`}).join('');
 }
 const SORT={hop:['Hợp với bạn',(a,b)=>b.q.s-a.q.s],gio:['Tiền mỗi giờ năm đầu',(a,b)=>perHour(b)-perHour(a)],thu:['Thu mỗi tháng',(a,b)=>mid(b.thu)-mid(a.thu)],dau:['Có tiền sớm',(a,b)=>mid(a.dau)-mid(b.dau)],von:['Ít vốn',(a,b)=>mid(a.von)-mid(b.von)],td:['Tự chạy nhiều',(a,b)=>b.td-a.td],h:['Ít giờ để giữ 100 triệu',(a,b)=>need(a).h-need(b).h]};
 const ranked=()=>M.filter(m=>!fil||m.g===fil).map(m=>({...m,q:score(m,D.p)})).sort((a,b)=>SORT[sort][1](a,b)||b.q.s-a.q.s);
